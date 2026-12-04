@@ -1,0 +1,22 @@
+name: 법제처 조회 (값 0원 · 공개 API)
+on:
+  push:
+    branches: ['claude/lawq-**']
+    paths: ['tools/lawq/**', '.github/workflows/lawq.yml']
+permissions:
+  contents: write
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 조회
+        run: python3 tools/lawq/run.py data/lawq/out
+      - name: 결과 올리기
+        if: always()
+        run: |
+          git config user.name "lawq-bot"; git config user.email "lawq@users.noreply.github.com"
+          git add data/lawq || true
+          git commit -m "법제처 조회 결과" || exit 0
+          git push
