@@ -1,0 +1,70 @@
+{
+ "secret_present": false,
+ "secret_len": 0,
+ "same_as_default": false,
+ "tries": [
+  {
+   "key": "default",
+   "target": "prec",
+   "type": "XML",
+   "status": 0,
+   "ctype": "",
+   "len": 63,
+   "head": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+   "text": ""
+  },
+  {
+   "key": "default",
+   "target": "prec",
+   "type": "JSON",
+   "status": 200,
+   "ctype": "application/json;charset=UTF-8",
+   "len": 14234,
+   "head": "{\"PrecSearch\": {\n    \"키워드\": \"직무발명보상금\",\n    \"page\": \"1\",\n    \"target\": \"prec\",\n    \"prec\": [\n        {\n            \"id\": \"1\",\n            \"사건번호\": \"2025다219742\",\n            \"데이터출처명\": \"대법원\",\n            \"사건종류코드\": \"400101\",\n            \"사건종류명\": \"민사\",\n            \"선고\": \"선고\",\n            \"선고일자\": \"2026.06.24\",\n    ",
+   "text": "{\"PrecSearch\": { \"키워드\": \"직무발명보상금\", \"page\": \"1\", \"target\": \"prec\", \"prec\": [ { \"id\": \"1\", \"사건번호\": \"2025다219742\", \"데이터출처명\": \"대법원\", \"사건종류코드\": \"400101\", \"사건종류명\": \"민사\", \"선고\": \"선고\", \"선고일자\": \"2026.06.24\", \"판례일련번호\": \"623015\", \"판결유형\": \"판결\", \"법원종류코드\": \"\", \"법원명\": \"대법원\", \"판례상세링크\": \"/DRF/lawService.do?OC=panryetheater&target=prec&ID=623015&type=HTML&mobileYn=\", \"사건명\": \"직무발명보상금청구의소\" }, { \"id\": \"2\", \"사건번호\": \"대법원-2025-두-33496\", \"데이터출처명\": \"국세법령정보시스템\", \"사건종류코드\": \"400107\", \"사건종류명\": \"일반행정\", \"선고\": \"\", \"선고일자\": \"2025.07.16\", \"판례일련번호\": \"607079\", \"판결유형\": \"\", \"법원종류코드\": \"\", \"법원명\": \"\", \"판례상세링크\": \"/DRF/lawService.do?OC=pa"
+  },
+  {
+   "key": "default",
+   "target": "prec",
+   "type": "HTML",
+   "status": 200,
+   "ctype": "text/html;charset=UTF-8",
+   "len": 19745,
+   "head": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\"  xml:lang=\"ko\" lang=\"ko\">\r\n<head>\r\n\r\n\r\n\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n<meta name=\"robo",
+   "text": "국가법령통합관리시스템 총 32 건 판례와 해석례 목록 순번 제목 법원 사건유형 판결유형 선고일자 1 직무 발명 보상금 청구의소 대법원 민사 판결 2026.06.24. 2 (심리불속행)특허권 양도대금을 직무 발명 보상금 으로 보아 한 원천세 부과처분의 적법 여부 일반행정 2025.07.16. 3 특허권 양도대금을 직무 발명 보상금 으로 보아 한 원천세 부과처분의 적법 여부 일반행정 2025.04.04. 4 직무 발명 보상금 청구의소 대법원 민사 판결 2024.11.20. 5 직무 발명 보상금 대법원 민사 판결 2024.11.14. 6 직무 발명 보상금 대법원 민사 판결 2024.05.30. 7 직무 발명 보상금 대법원 민사 판결 2024.05.30. 8 특허권 양도대금을 직무 발명 보상금 으로 보아 한 원천세 부과처분의 적법 여부 일반행정 2024.04.16. 9 소멸시효가 완성된 직무 발명 보상금 청구권에 따라 지급한 직무 발명 보상금 은 부당행위계산에 해당함 일반행정 2023.02.10. 10 직무 발명 보상금 특허법원 민사 판결 2021.07.02. 11 특허권( 직무 발명 )을 현물출자하여 얻은 주식을 매각하여 얻은 차익을 재원으로 종업원들에게 지급한 "
+  },
+  {
+   "key": "default",
+   "target": "expc",
+   "type": "XML",
+   "status": 200,
+   "ctype": "text/html;charset=UTF-8",
+   "len": 1649,
+   "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">      \r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">  \r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/DRF/css/common.css\">\r\n",
+   "text": "국가법령정보 공동활용 미신청된 목록/본문에 대한 접근입니다. OPEN API 로그인 후 [OPEN API] -> [OPEN API 신청] -> 등록된 API 선택 후 법령종류를 체크해 주세요. 동일한 문제가 지속될 경우 아래 번호로 문의해 주시기 바랍니다. 법제처 공동활용 유지보수팀(02-2109-6446)",
+   "xml_ok": false,
+   "xml_err": "mismatched tag: line 15, column 2"
+  },
+  {
+   "key": "default",
+   "target": "expc",
+   "type": "JSON",
+   "status": 200,
+   "ctype": "text/html;charset=UTF-8",
+   "len": 1649,
+   "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">      \r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">  \r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/DRF/css/common.css\">\r\n",
+   "text": "국가법령정보 공동활용 미신청된 목록/본문에 대한 접근입니다. OPEN API 로그인 후 [OPEN API] -> [OPEN API 신청] -> 등록된 API 선택 후 법령종류를 체크해 주세요. 동일한 문제가 지속될 경우 아래 번호로 문의해 주시기 바랍니다. 법제처 공동활용 유지보수팀(02-2109-6446)",
+   "json_ok": false
+  },
+  {
+   "key": "default",
+   "target": "expc",
+   "type": "HTML",
+   "status": 200,
+   "ctype": "text/html;charset=UTF-8",
+   "len": 1649,
+   "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">      \r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">  \r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/DRF/css/common.css\">\r\n",
+   "text": "국가법령정보 공동활용 미신청된 목록/본문에 대한 접근입니다. OPEN API 로그인 후 [OPEN API] -> [OPEN API 신청] -> 등록된 API 선택 후 법령종류를 체크해 주세요. 동일한 문제가 지속될 경우 아래 번호로 문의해 주시기 바랍니다. 법제처 공동활용 유지보수팀(02-2109-6446)"
+  }
+ ]
+}
