@@ -12,7 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 조회
-        run: python3 tools/lawq/run2.py data/lawq/out
+        env:
+          LAW_OC_SECRET: ${{ secrets.LAW_OC }}
+        run: python3 tools/lawq/run3.py data/lawq/out
       - name: 결과 올리기
         if: always()
         run: |
