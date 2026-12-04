@@ -70,7 +70,7 @@ for q in ["직무발명", "기술료", "공공연구기관", "이해충돌 사�
         root = ET.fromstring(raw)
         for p in root.findall("expc"):
             rows.append({k: tx(p.find(k)) for k in ("법령해석례일련번호", "안건명", "안건번호", "질의기관명", "회신기관명", "회신일자")})
-        res["expc_lists"][q] = {"total": tx(root.find("totalCnt")), "rows": rows}
+        res["expc_lists"][q] = {"total": tx(root.find("totalCnt")), "rows": rows, "raw": raw[:1500].decode("utf8", "ignore")}
     except Exception as e:
         res["expc_lists"][q] = {"error": str(e), "raw": raw[:300].decode("utf8", "ignore")}
 KEY = re.compile(r"직무발명|기술료|보상금|공공연구기관|사적이해관계자")
