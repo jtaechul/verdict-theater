@@ -8,11 +8,15 @@ permissions:
 jobs:
   q:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: 도구
+        run: sudo apt-get install -y poppler-utils >/dev/null 2>&1 || true
       - name: 조회
-        run: python3 tools/lawq/run11.py data/lawq/out
+        run: python3 tools/lawq/run12.py data/lawq/out
       - name: 결과 올리기
         if: always()
         run: |
