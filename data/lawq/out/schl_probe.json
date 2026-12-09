@@ -1,0 +1,56 @@
+{
+ "drf|school|": {
+  "st": 200,
+  "len": 1649,
+  "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">      \r\n<meta http-equiv=\"Content-Type\" content",
+  "text": "국가법령정보 공동활용 미신청된 목록/본문에 대한 접근입니다. OPEN API 로그인 후 [OPEN API] -> [OPEN API 신청] -> 등록된 API 선택 후 법령종류를 체크해 주세요. 동일한 문제가 지속될 경우 아래 번호로 문의해 주시기 바랍니다. 법제처 공동활용 유지보수팀(02-2109-6446)"
+ },
+ "drf|public|": {
+  "st": 200,
+  "len": 1649,
+  "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">      \r\n<meta http-equiv=\"Content-Type\" content",
+  "text": "국가법령정보 공동활용 미신청된 목록/본문에 대한 접근입니다. OPEN API 로그인 후 [OPEN API] -> [OPEN API 신청] -> 등록된 API 선택 후 법령종류를 체크해 주세요. 동일한 문제가 지속될 경우 아래 번호로 문의해 주시기 바랍니다. 법제처 공동활용 유지보수팀(02-2109-6446)"
+ },
+ "drf|pi|": {
+  "st": 200,
+  "len": 1649,
+  "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">      \r\n<meta http-equiv=\"Content-Type\" content",
+  "text": "국가법령정보 공동활용 미신청된 목록/본문에 대한 접근입니다. OPEN API 로그인 후 [OPEN API] -> [OPEN API 신청] -> 등록된 API 선택 후 법령종류를 체크해 주세요. 동일한 문제가 지속될 경우 아래 번호로 문의해 주시기 바랍니다. 법제처 공동활용 유지보수팀(02-2109-6446)"
+ },
+ "drf|ppm|": {
+  "st": 200,
+  "len": 0,
+  "head": "",
+  "text": ""
+ },
+ "drf|schlPubRul|": {
+  "st": 200,
+  "len": 0,
+  "head": "",
+  "text": ""
+ },
+ "drf|pubRul|": {
+  "st": 200,
+  "len": 0,
+  "head": "",
+  "text": ""
+ },
+ "drf|insttRul|": {
+  "st": 200,
+  "len": 0,
+  "head": "",
+  "text": ""
+ },
+ "drf|ppl|": {
+  "st": 200,
+  "len": 0,
+  "head": "",
+  "text": ""
+ },
+ "web|ery=%EC%A7%81%EB%AC%B4%EB%B0%9C%EB%AA%85": {
+  "st": 200,
+  "len": 138791,
+  "text": "국가법령정보센터 Title 바로가기 메뉴 본문 바로가기 주메뉴 바로가기 풋터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. 법제처 국가법령정보센터 법령 법령 현행법령 연혁법령 근대법령 외국어번역 최신법령 조약 행정규칙 행정규칙 현행행정규칙 연혁행정규칙 최신행정규칙 별표ㆍ서식 별표ㆍ서식 법령별표 행정규칙별표 자치법규별표 자치법규 자치법규 현행자치법규 연혁자치법규 의견제시사례 최신자치법규 필수 자치법규 마련현황 정관ㆍ규정 등 정관ㆍ규정 등 공공기관 정관ㆍ규정 대학 규칙ㆍ규정 지방공사ㆍ공단 등 규정 판례ㆍ해석례 등 판례ㆍ해석례 등 판례 헌재결정례 법제처해석례 행정심판재결례 중앙부처 1차 해석 위원회결정문 감사원 사전컨설팅 의견서 그밖의 법령정보 그밖의 법령정보 법령정보 브리핑 법령용어 전자법령집 법령",
+  "seqs": []
+ }
+}
