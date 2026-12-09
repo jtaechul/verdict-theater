@@ -1,0 +1,32 @@
+[
+  {
+    "name": "image_001.bmp",
+    "mimeType": "image/bmp",
+    "bytes": 874302,
+    "source": "BIN0001.bmp"
+  },
+  {
+    "name": "image_002.png",
+    "mimeType": "image/png",
+    "bytes": 20126,
+    "source": "BIN0002.png"
+  },
+  {
+    "name": "image_003.png",
+    "mimeType": "image/png",
+    "bytes": 34593,
+    "source": "BIN0003.png"
+  },
+  {
+    "name": "image_004.png",
+    "mimeType": "image/png",
+    "bytes": 44603,
+    "source": "BIN0004.png"
+  },
+  {
+    "name": "image_005.png",
+    "mimeType": "image/png",
+    "bytes": 58752,
+    "source": "BIN0005.png"
+  }
+]

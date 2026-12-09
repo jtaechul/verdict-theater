@@ -1,0 +1,26 @@
+[
+  {
+    "name": "image_001.bmp",
+    "mimeType": "image/bmp",
+    "bytes": 265870,
+    "source": "BIN0001.bmp"
+  },
+  {
+    "name": "image_002.bmp",
+    "mimeType": "image/bmp",
+    "bytes": 292502,
+    "source": "BIN0002.bmp"
+  },
+  {
+    "name": "image_003.wmf",
+    "mimeType": "image/wmf",
+    "bytes": 91126,
+    "source": "BIN0003.wmf"
+  },
+  {
+    "name": "image_004.jpg",
+    "mimeType": "image/jpeg",
+    "bytes": 56755,
+    "source": "BIN0004.jpg"
+  }
+]

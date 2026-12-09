@@ -1,0 +1,38 @@
+[
+  {
+    "name": "image_001.jpg",
+    "mimeType": "image/jpeg",
+    "bytes": 4944,
+    "source": "BIN0001.jpg"
+  },
+  {
+    "name": "image_002.jpg",
+    "mimeType": "image/jpeg",
+    "bytes": 4944,
+    "source": "BIN0002.jpg"
+  },
+  {
+    "name": "image_003.jpg",
+    "mimeType": "image/jpeg",
+    "bytes": 4944,
+    "source": "BIN0003.jpg"
+  },
+  {
+    "name": "image_004.jpg",
+    "mimeType": "image/jpeg",
+    "bytes": 4944,
+    "source": "BIN0004.jpg"
+  },
+  {
+    "name": "image_005.jpg",
+    "mimeType": "image/jpeg",
+    "bytes": 4944,
+    "source": "BIN0005.jpg"
+  },
+  {
+    "name": "image_006.jpg",
+    "mimeType": "image/jpeg",
+    "bytes": 4944,
+    "source": "BIN0006.jpg"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "image_001.bmp",
+    "mimeType": "image/bmp",
+    "bytes": 466430,
+    "source": "BIN0002.bmp"
+  },
+  {
+    "name": "image_002.bmp",
+    "mimeType": "image/bmp",
+    "bytes": 272190,
+    "source": "BIN0001.bmp"
+  }
+]
