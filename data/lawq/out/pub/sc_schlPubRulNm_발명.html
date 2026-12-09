@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="ko">
+ <head>  
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" /> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" /> 
+  <meta name="format-detection" content="telephone=no, address=no, email=no" />         
+  <script type="text/javascript" src="/LSW/assets/js/jquery-3.7.1.min.js"></script> 
+  <script type="text/javascript" src="/LSW/assets/js/jquery-ui.min.js"></script> 
+  <script type="text/javascript" src="/LSW/assets/js/common.js?Time=1796782355772"></script> 
+  <script type="text/javascript" src="/LSW/assets/js/common/common.js?Time=1796782355772"></script> 
+  <script type="text/javascript" src="/LSW/assets/js/swiper.js"></script> 
+  <script type="text/javascript">
+        var webRoot = '/LSW';
+        var isAsGubun = "IS";
+
+        var menuId = '11';
+        var subMenuId = '59';
+        var tabMenuId = '287';
+
+        function isOutUrl(url) {
+            if (!url) return false;
+            url = url.trim();
+            if(url.indexOf('/LSW') === 0) return false;
+            if(url.indexOf('blob')>-1) return false;
+            if (url.charAt(0) === '/') return false;
+            if (/^https?:\/\//i.test(url)) return false;
+            if (url.indexOf('www.') === 0) return false;
+            if (/^(javascript|#)/i.test(url)) return false;
+            return true;
+        }
+
+        function isInfoP(url) {
+            if (url.indexOf('InfoP') > 0) url = url + '&listShowYn=Y';
+            return url;
+        }
+
+        function resolveUrl(url) {
+            return isOutUrl(url) ? webRoot + '/' + isInfoP(url) : isInfoP(url);
+        }
+
+        (function () {
+            let originalOpen = window.open;
+
+            //window.open
+            window.open = function (url, name, specs) {
+                return originalOpen.call(window, resolveUrl(url), name, specs);
+            };
+
+            let originalSubmit = HTMLFormElement.prototype.submit;
+
+            HTMLFormElement.prototype.submit = function () {
+                let action = this.getAttribute('action');
+                if (action && isOutUrl(action)) {
+                    this.setAttribute('action', resolveUrl(action))
+                }
+                return originalSubmit.call(this);
+            }
+
+            let originalXhrOpen = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function (method, url) {
+                arguments[1] = resolveUrl(url);
+                return originalXhrOpen.apply(this, arguments);
+            }
+        })();
+
+
+        //ajax
+        $.ajaxPrefilter(function (options) {
+            options.url = resolveUrl(options.url);
+        });
+
+        //a태그 herf
+        $(document).on('click', 'a[href]', function (e) {
+            let href = $(this).attr('href');
+
+            if (isOutUrl(href)) {
+                e.preventDefault();
+                let newHref = resolveUrl(href);
+                let target = $(this).attr('target');
+
+                if (target === '_blank') {
+                    window.open(newHref);
+                } else {
+                    window.location.href = newHref;
+                }
+            }
+        })
+
+        $(document).on('submit', 'form', function (e) {
+            let $form = $(this);
+            let action = $form.attr('action');
+            if (isOutUrl(action)) {
+                $form.attr('action', resolveUrl(action));
+            }
+        })
+
+    </script> 
+  <link rel="stylesheet" type="text/css" href="/LSW/assets/css/common.css?Time=1796782355772" />
+  <link rel="stylesheet" type="text/css" href="/LSW/assets/css/swiper.css" />
+  <link rel="stylesheet" type="text/css" href="/LSW/assets/css/jquery-ui.css" />
+  <link rel="stylesheet" type="text/css" href="/LSW/assets/css/jquery.mCustomScrollbar.css" />
+  <link rel="stylesheet" type="text/css" href="/LSW/assets/css/layout.css" />
+  <link rel="stylesheet" type="text/css" href="/LSW/assets/css/contents.css?Time=1796782355772" />
+  <link rel="stylesheet" type="text/css" href="/LSW/assets/css/dark.css" />
+  <link rel="shortcut icon" type="text/css" href="/LSW/assets/images/ico_favorites.ico" />
+  <style type="text/css">
+        form {
+            display: contents
+        }
+    </style>
+  <title>국가법령정보센터</title> 
+  <title></title> 
+  <title>Title</title>
+ </head> 
+ <body> 
+  <!-- skipNav --> 
+  <dl id="skipNav"> 
+   <dt>
+    바로가기 메뉴
+   </dt> 
+   <dd>
+    <a href="#container">본문 바로가기</a>
+   </dd> 
+   <dd>
+    <a href="#gnb">주메뉴 바로가기</a>
+   </dd> 
+   <dd>
+    <a href="#footer">풋터 바로가기</a>
+   </dd> 
+  </dl> 
+  <!-- //skipNav --> 
+  <!-- wrap --> 
+  <div id="wrap"> 
+   <!-- header -->   
+   <script type="text/javascript">
+    $(document).ready(function () {
+        fn_law();
+    });
+</script>    
+   <script type="text/javascript">
+        /* 화면 디스플레이 설정 코드 전역변수 선언
+        * - 브라우저 JS는 서버 세션을 직접 읽을 수 없으므로 JSP에서 세션값을 렌더링해서 winodw 전역변수로 내려준다.
+        * - 이 코드는 common.js 보다 먼저 선언되어야 한다.
+        * */
+        window.APP_THEME_INFO = {
+            // 로그인 여부
+            isLogin : false,
+            // 사용자 화면 디스플레이 설정 코드 (300001:라이트모드, 300002:다크모드, 300003:시스템모드)
+            scrnStngCd : ''
+        };
+    </script> 
+   <script type="text/javascript" src="/LSW/assets/js/ls/lsLink.js?Time=1796782355776"></script> 
+   <script type="text/javascript" src="/LSW/assets/js/common/CookieUtil.js"></script> 
+   <script type="text/javascript" src="/LSW/assets/js/common/layout.js?Time=1796782355776"></script> 
+   <script type="text/javascript" src="/LSW/EDotXPressHtml/js/edotxpress-html.min.js"></script> 
+   <script type="text/javascript" src="/LSW/EDotXPressHtml/js/edotxpress-common.js"></script> 
+   <script type="text/javascript" src="/LSW/EDotXPressHtml/js/edotxpress-config-law.js"></script> 
+   <script type="text/javascript" src="/LSW/assets/js/keypad.js"></script>  
+   <script type="text/javascript">
+
+    //해당 페이지로 이동
+
+    var searchFlag = true;    //검색어가 변경 되면 false 로 변경
+
+    var searchId = 0;
+    var searchMessage = new Array("주제어, 법령명 등을 입력하세요."
+        , "주제어, 행정규칙명 등을 입력하세요."
+        , "주제어, 자치법규명 등을 입력하세요."
+        , "제목, 주제어를 입력하세요."
+        , "주제어, 사건명, 사건번호, 판결일자를 입력하세요."
+        , "주제어, 사건명, 사건번호, 판결일자를 입력하세요."
+        , "주제어, 안건명, 해석일자를 입력하세요."
+        , "주제어, 사건명, 의결일자를 입력하세요."
+        , "서식명, 법령명을 입력하세요."
+        , "주제어, 생활분류명을 입력하세요."
+        , "법령용어를 입력하십시오."
+        , "주제어, 안건명, 처리일자를 입력하세요."
+        , "주제어, 학칙명을 입력하세요."
+        , "공단규정명, 기관명 등을 입력하세요."
+        , "사건명, 사건번호를 입력하세요."
+        , "콘텐츠명, 법령명, 키워드를 입력하세요."
+        , "접수번호, 신청기관명, 건명을 입력하세요."
+        ,"검색어를 입력하세요."
+        ,"주제어, 법령명, 공포번호, 공포일자를 입력하세요."
+        ,"주제어, 행정규칙명, 발령번호, 발령일자를 입력하세요."
+        ,"주제어, 별표서식명, 공포번호, 공포일자를 입력하세요."
+        ,"주제어, 자치법규명, 공포번호, 공포일자를 입력하세요."
+    );
+
+    function goLinkUrl(url){
+        if($.trim($("#query").val())){
+            if(url.indexOf("?") < 0){
+                url += "?query=" + encodeURIComponent($("#query").val());
+            } else {
+                url += "&query=" + encodeURIComponent($("#query").val());
+            }
+        }
+        document.location.href = url;
+    }
+
+    // 서브메뉴 클릭 시 이동
+    function moveSubMenu(linkUrl){
+        location.href = setUrl(linkUrl);
+
+    }
+
+    // 탭 메뉴 클릭 시 이동
+    function tabLawSearch(linkUrl){
+        location.href = setUrl(linkUrl);
+    }
+
+    //새창으로 띄우기
+    function openUrl(linkUrl){
+        window.open(linkUrl, '_blank');
+    }
+
+    // URL 세팅
+    function setUrl(linkUrl) {
+        if (!$("#query").length) {
+            return linkUrl;
+        }
+
+        for(var message in searchMessage) {
+            if($("#query").val() == searchMessage[message]) {
+                $("#query").val("");
+            }
+        }
+
+        linkUrl += linkUrl.indexOf("?") != -1 ? "&" : "?";
+        linkUrl += "query=" + encodeURIComponent($("#query").val().replaceAll("<", " ").replaceAll(">"," "));
+
+        return linkUrl;
+    }
+    var cMenuIdx;
+    var cMenuNm;
+    var cMenuUrl;
+    var cMenuMsg;
+    //메인페이지 검색 카테고리 쿠키저장
+    function saveSearchGubun(){
+        setCookie("searchGubun", cMenuIdx+'||'+cMenuNm+'||'+cMenuUrl+'||'+cMenuMsg);
+    }
+
+
+    // 내가 찾은 검색어 저장
+    function saveSearchHistory(){
+        var tmpCookieStr = "";
+        var cookieCnt = 0;
+
+        var query = $("#query").val().replaceAll("<"," ").replaceAll(">"," ");
+
+        if(query != ''){
+            var keywordList = getDatList("SearchHistory");
+
+            //중복 검색어 체크
+            for(var i=0; i<keywordList.length; i++){
+                if(unescape(keywordList[i]) != query){
+                    tmpCookieStr = tmpCookieStr + "---" + keywordList[i];
+                    cookieCnt ++;
+                }
+
+                //8개만 저장
+                if(cookieCnt ==  7){
+                    break;
+                }
+            }
+            tmpCookieStr = escape(query)+tmpCookieStr;
+            setCookie("SearchHistory", tmpCookieStr);
+        }
+    }
+
+    $(document).ready(function(){
+
+        $(".gnb > li > a").each(function(){
+            $(this).css('opacity',1);
+        });
+
+        //근대법령 팝업
+        if ('59' == '19') {
+            modernLawCookie = document.cookie;
+            if (modernLawCookie.indexOf("modernLawPop=prd_1") < 0 && modernLawCookie.indexOf("modernLawPop=prd_7") < 0) {
+                fn_layer('modernLawPop', null, 520);
+            }
+        }
+        //법령해석례 중앙부처 법령해석 팝업
+        var isAsGubun = "IS";
+        if('287' == 'tab91' && isAsGubun == 'IS') {
+            expcLawCookie = document.cookie;
+            if (expcLawCookie.indexOf("expcLawPop=prd1") >= 0 || expcLawCookie.indexOf("expcLawPop=prd7") >= 0) {
+                $('.expcLawPop').css('display','none');
+            } else {
+                $('.expcLawPop').css('display','block');
+            }
+        }
+
+        // 서브 메뉴 cursor 세팅
+        $("#naviId a").each(function(){
+            $(this).css({"cursor" : "pointer"});
+        });
+
+        //내가찾은 검색어 목록 생성
+        initAutoComplet();
+
+        $("#query").attr("autocomplete", "off");
+
+    });
+
+    //내가찾은 검색어 목록 생성
+    function initAutoComplet(){
+        var viewlen = 200;
+        var keywordList = getDatList("SearchHistory");
+
+        if( keywordList.length == 0 ) return;
+
+        var keywordCnt = keywordList.length;
+        var tmpViewArray = new Array(keywordCnt);
+        var tmpDataArray = new Array(keywordCnt);
+        var quot = "\"";
+        var replaceQuot = "&quot;";
+        var rowData = "";
+
+        for(var i = 0; i < keywordCnt; i ++) {
+            if( keywordList[i].length > viewlen/2 ) {
+                tmpViewArray[i] = unescape(keywordList[i]).substr(0,28) + "...";
+                tmpDataArray[i] = unescape(keywordList[i]);
+            } else {
+                tmpViewArray[i] = unescape(keywordList[i]);
+                tmpDataArray[i] = unescape(keywordList[i]);
+            }
+        }
+
+        var list = "";
+        for (var i = 0; i < tmpViewArray.length ; i++) {
+            // rowData = tmpDataArray[i].trim().split(quot).join(replaceQuot).replaceAll("<"," ").replaceAll(">"," ");
+            // rowData = rowData.replace("/\'/gi", "\\'");
+            rowData = escapeHTML(tmpViewArray[i]);
+            if(rowData != "") {
+                list += "<p data-keyword-id='"+ i +"'><a href='javascript:;' title= '"+rowData+"' data-srchvalue = '"+rowData+"' onclick='javascript:selectAutoComQuery(this);\'>"+rowData.trim()+"</a>";
+                list += "<button type='button' style='float:right; cursor:pointer; width: 26px;' title='내가찾은 검색어 삭제' onclick='javascript:removeAutoComQuery(this)'><span>x</span></button>";
+            }
+            list += "</p>";
+        }
+
+        if(list != '') {
+            $(".list_bx").html(list);
+            $(".list_bx2").find('dd').html(list);
+        }
+    }
+
+    // 내가 찾은 검색어 목록 선택
+    function selectAutoComQuery(anchorTag){
+        $("#query").val($(anchorTag).html().replace("<font color=\"red\">", '').replace("</font>", '').replaceAll("&amp;", "&"));
+        $("#query").focus();
+        autoComClose();
+
+        if($("#query").val()){
+            $("#btn-textRemove").prop("hidden",false).css("display","");
+        }
+        searchBtnClick(); //자동완성 목록 클릭시 바로 검색되게 수정
+    }
+
+    // 내가 찾은 검색어 삭제
+    function removeAutoComQuery(query) {
+
+        var data = $(query).parent().find("a").attr('data-srchvalue');
+        if(data){
+            // 동일한 최근 검색어 삭제
+            const keywordId = $(query).parent().data("keyword-id");
+            $("p[data-keyword-id='" + keywordId + "']").remove();
+
+            var searchHist = getCookie("SearchHistory", true);
+
+            if(searchHist.indexOf("---"+escape(data)) > -1) {
+                searchHist = searchHist.replace("---"+escape(data), "");
+            }else if(searchHist.indexOf(escape(data)+"---") > -1) {
+                searchHist = searchHist.replace(escape(data)+"---", "");
+            }else {
+                searchHist = searchHist.replace(escape(data), "");
+            }
+            setCookie("SearchHistory", searchHist);
+        }
+    }
+
+    // 내가 찾은 검색어 모두 삭제
+    function removeAutoAllQuery(){
+        $("#autoComList").empty();
+        setCookie("SearchHistory", "");
+        autoComClose();
+    }
+
+    // 내가 찾은 법령 삭제
+    function removeAutoLawHistory(query){
+
+        var parseLsiSeq=$(query).siblings("a").attr("onclick").split("'")[1];
+        var lawHist = getCookie("lawHistory");
+        var splitData = lawHist.split(parseLsiSeq)[0];
+        var LawCookieOne=splitData.substring(splitData.lastIndexOf("-")+1)+parseLsiSeq;
+
+        $(query).parent().remove();
+
+        if(lawHist.indexOf("---"+LawCookieOne) > -1){
+            lawHist=lawHist.replace("---"+LawCookieOne, "");
+        } else if(lawHist.indexOf(LawCookieOne+"---") > -1){
+            lawHist=lawHist.replace(LawCookieOne+"---", "");
+        } else {
+            lawHist = lawHist.replace(LawCookieOne, "");
+        }
+
+        setCookie("lawHistory", lawHist);
+
+        if(lawHist.length < 1){
+            var data = "<ul class='list01' id='lawHistoryList'><li class='noData'>조회이력이 없습니다.</li></ul>";
+            $("#lawHistoryList").html(data);
+            $("#lawHistoryList").siblings('div').remove();
+            $(".btnDelAll").css('display', 'none');
+        }
+    }
+
+    //내가 찾은 법령 전체 삭제
+    function removeAutoAllLawHistory(query){
+        let data = "<ul class='list01' id='lawHistoryList'><li class='noData'>조회이력이 없습니다.</li></ul>";
+        $(query).parent().html(data);
+        setCookie("lawHistory", "");
+    }
+
+    //검색 버튼 클릭 이벤트
+    function searchBtnClick(){
+        //자동완성 레이어 숨김
+        $("#autoComLsNmList").hide();
+        //쿠키 저장
+        saveSearchHistory();
+        //검색 이동
+        txtSearch(true);
+    }
+
+    // 검색 버튼 이벤트(엔터입력)
+    function searchEnter(event){
+        var keyCode = event.keyCode ? event.keyCode : event.which ? event.which : event.charCode;
+        if(keycode == 13){
+            //쿠키 저장
+            saveSearchHistory();
+            //검색 이동
+            txtSearch();
+        }
+    }
+
+
+    $(function(){
+        if($("#query").val()){
+            $("#btn-textRemove").prop("hidden", false).css("display", "");
+        }
+        $('#autoComList, #autoAllDel').on('mouseenter', function(){
+            curserInOutFlag = true;
+        });
+        $('#autoComList, #autoAllDel').on('mouseleave', function(){
+            curserInOutFlag = false;
+        });
+        $('#sr_area').on('mouseleave', function(){
+            curserInOutFlag = false;
+        });
+
+        $(document).click(function() {
+            if(!$("#query").is(event.target)) {
+                $("#autoComLsNmList").hide();
+                $("#autoComLayer").hide();
+            }
+
+            if($("#lsNmKoAutoList").children().length == 0) {
+                $("#autoComLsNmList").hide();
+            }
+
+            if($(".keyboardBtn").is(event.target) || $(".bksp").is(event.target) || $(".space").is(event.target)) {
+                setAutoComLsNmList($("#query").val());
+            }
+        });
+
+        $("#query").focus(function(){
+            for(var message in searchMessage) {
+                if($("#query").val() == searchMessage[message]) {
+                    $("#query").val("");
+                    break;
+                }
+            }
+        });
+        $("#query").on("input", function(){
+            $("#btn-textRemove").css("display","none");
+            if($("#query").val() == ""){
+                $("#btn-textRemove").css("display","none");
+            }else{
+                $("#btn-textRemove").css("display","");
+            }
+        });
+    });
+
+    // 브레드 크럼 내 sub_tab 명칭 클릭시 클릭 이벤트 부여
+    function brdSubTabOn(){
+
+        var target = $('.sub_tab li.on a'); // 현재 열려있는 li 중 on 속성 찾기
+
+        if(target.length){
+            target.trigger('click'); // li class="on" 속성을 클릭
+        }
+    }
+
+    // 탭메뉴 변경시 브레드 크럼내 tab 명칭 변경
+    function chgTabMenu(tabNm){
+        $('#tabMenuInfo a').text(tabNm); // a태그 내 텍스트만 수정
+    }
+
+    /**검색어 입력시 이벤트**/
+    var ie_first_idx = -1;
+    var mv_idx = -1;
+    /** 26.08.31 자동완성 양쪽절단 확인용(안종선 사무관 요청) */
+    var autoComUrl = "/search/autocom?colname=LS_NM_KO_AUTO";
+    function keyPressQuery(){
+        var klawAutoComUse = getCookie("klawAutoComUse");
+
+        // 자동완성 사용여부 체크
+        if(klawAutoComUse != "unuse"){
+            if($("#lsNmKoAutoList").children().attr("id") == "lsNmKo1"){
+                $("#lsNmKo1").remove();
+            }
+            //자동완성
+            if($("#query").val() != ''){
+                autoComClose();
+            } else {
+                autoComOpen();
+            }
+            var inputText = $("#query").val();
+
+            //좌우,shift, ctrl, alt 클릭 시  수행되지 않도록 처리
+            if(event.keyCode == 37 || event.keyCode == 39 || event.keyCode == 27 || event.keyCode == 16 || event.keyCode == 17 || event.keyCode == 18) {
+                return;
+            }
+
+            //키보드 상하키 입력 시 목록 선택
+            if(event.keyCode == 38 || event.keyCode == 40) {
+                if($("#lsNmKoAutoList").children().length > 0 && $("#autoComLsNmList").css('display') == 'none') {
+                    return;
+                }
+
+                var autoList_len = $("#lsNmKoAutoList > li").length;
+
+                if(autoList_len > 0 && event.keyCode == 38) {
+                    mv_idx--;
+                    if(mv_idx < 0) {
+                        mv_idx = 0;
+                    }
+                    getAutoLsNm();
+                } else if(autoList_len > 0 && event.keyCode == 40) {
+                    var agent = navigator.userAgent.toLowerCase();
+                    if((navigator.appName == "Netscape" && navigator.userAgent.search("Trident") != -1) || (agent.indexOf("msie") != -1)) {
+                        //ie일 경우 첫 이동(아래방향)시 두번 실행되는 현상 처리
+                        //1. mv_idx=-1 일 경우(=첫 이동) mv_idx=0
+                        //2. 두번 실행될 때 mv_idx=0일 경우 이전 mv_idx=-1 이면 return
+                        if(mv_idx == -1) {
+                            ie_first_idx = -1;
+                            mv_idx = 0;
+                        } else if(ie_first_idx == -1) {
+                            ie_first_idx = 0;
+                            return;
+                        } else {
+                            mv_idx++;
+                        }
+                    } else {
+                        mv_idx++;
+                    }
+
+                    if(mv_idx > autoList_len - 1) {
+                        mv_idx = autoList_len -1;
+                    }
+                    getAutoLsNm();
+                } else {
+                    mv_idx = -1;
+                    ie_first_idx = -1;
+                }
+            } else if(inputText != "") {
+                setAutoComLsNmList(inputText);
+            } else {
+                $("#lsNmKoAutoList").children().remove();
+                $("#autoComLsNmList").hide();
+            }
+        }
+    }
+    //자동완성목록 상하키 이동
+    function getAutoLsNm() {
+        var slt_kwd = $("#akc" + mv_idx).css("background-color", "#d5e6ff").children().removeClass("akclist").addClass("selected").text();
+
+        if(slt_kwd != null) {
+            $(".selected").parent().css("background-color", "");
+            $(".selected").removeClass("selected").addClass("akclist");
+
+            var mv_slt_kwd = $("#akc" + mv_idx).children().removeClass("akclist").addClass("selected");
+            $(".selected").parent().css("background-color", "#d5e6ff");
+            $("#query").val(mv_slt_kwd.text());
+        }
+    }
+
+    // WEB -> 자동완성 검색호출  - 2022.10.20 내부망 우선 적용
+    function setAutoComLsNmList(query) {
+        mv_idx = -1;
+
+        $.ajax({
+            url : autoComUrl,
+            type : "POST",
+            data : {keyword : query, outmax : 10},
+            async : false,
+            dataType : "text",
+            success : function(data) {
+                $("#lsNmKoAutoList").children().remove();
+
+                var cnt = 0;
+                var lsNmList = data.split("|");
+
+                for(var i = 0; i < lsNmList.length; i++) {
+                    if(lsNmList[i].length > 1) {
+                        var lsNm = lsNmList[i].replace('<font color=red>', '').replace('</font>', '').replace('\n', '');
+                        var autoComDiv = "<li id='akc" + i + "'><a href='javascript:;' class='akclist' onclick='javascript:selectAutoComQuery(this);\'>" + lsNmList[i] + "</a></li>";
+                        $("#lsNmKoAutoList").append(autoComDiv);
+                        cnt++;
+                    }
+                }
+
+                if(cnt == 0) {
+                    $("#autoComLsNmList").hide();
+                } else {
+                    $("#autoComLsNmList").show();
+                    $("#autoComLayer").hide();
+                    $("#srch_history_btn > a").removeClass('on');
+                }
+            }
+        });
+    }
+
+    //검색어 이력 열고 닫는 버튼
+    function autoComOpenCloseBtn() {
+        if($("#autoComLayer").css("display") == 'none') {
+            autoComOpen();
+        } else {
+            autoComClose();
+        }
+    }
+
+    //자동완성 목록 display 설정
+    function autoComOpenClose() {
+        var klawAutoComUse = getCookie("klawAutoComUse");
+
+        // 자동완성 사용여부 체크
+        if(klawAutoComUse != "unuse"){
+            if($("#lsNmKoAutoList").children().attr("id") == "lsNmKo1"){
+                $("#lsNmKo1").remove();
+            }
+
+            searchFlag = false;
+
+            if($("#query").val() != "") {
+                $("#lsNmKoAutoList").children().remove();
+                setAutoComLsNmList($("#query").val());
+            } else if($("#autoComLayer").css("display") == 'none' && ($("#query").val() == '' || searchMessage.includes($("#query").val()) == true)) {
+                autoComOpen();
+            } else{
+                autoComClose();
+            }
+
+            if($("#lsNmKoAutoList").children().length > 0 && $("#autoComLayer").css("display") == 'none') {
+                $("#autoComLsNmList").show();
+            }
+        }
+    }
+
+    function queryTextRemove(){
+        $("#query").val("");
+        $("#query").focus();
+        $("input[name=query], #frm_query").val("");
+        $("#btn-textRemove").hide();
+        $("#autoComLsNmList").hide();
+        $("#lsNmKoAutoList").children().remove();
+    }
+    /**
+     자동완성 열림
+     **/
+    function autoComOpen(){
+        var isIE = /MSIE|Trident/i.test(navigator.userAgent);
+        //익스플로러가 아닐 때(크롬,엣지일 때) 내가 찾은 검색어 div의 height 증가
+        if(isIE == false) {
+            $("#autoComLayer").css('height', '300px');
+        }
+
+        if(searchFlag) {
+            searchFlag = false;
+            $("#query").val("");
+        }
+
+        $("#autoComLayer").show();
+        $("#srch_history_btn > a").addClass('on');
+        $("#autoComLsNmList").hide();
+    }
+
+    /**
+     자동완성 숨김
+     **/
+    function autoComClose(){
+        $("#autoComLayer").hide();
+        $("#srch_history_btn > a").removeClass('on');
+
+        if($("#lsNmKoAutoList").children().length > 0) {
+            $("#autoComLsNmList").show();
+        }
+    }
+
+    $(document).click(function() {
+        if(!$("#query").is(event.target)) {
+            $("#autoComLsNmList").hide();
+        }
+        if(!$("#autoComLayer").is(event.target) && !$("#srch_history_btn > a").is(event.target)) {
+            $("#autoComLayer").hide();
+            $("#srch_history_btn > a").removeClass('on');
+            $("#srch_history_btn").removeClass('active');
+        }
+
+        if($("#lsNmKoAutoList").children().length == 0) {
+            $("#autoComLsNmList").hide();
+        }
+
+        if($(".keyboardBtn").is(event.target) || $(".bksp").is(event.target) || $(".space").is(event.target)) {
+            setAutoComLsNmList($("#query").val());
+        }
+    });
+
+    function autoComOnOff() {
+        var klawAutoComUse = getCookie("klawAutoComUse");
+
+        if(klawAutoComUse == "unuse"){
+            if(confirm("자동완성기능을 사용하시겠습니까?")){
+                setCookie("klawAutoComUse", "use");
+                document.getElementById("autoOff").style.display = "none";
+                document.getElementById("autoOn").style.display = "";
+            }
+        } else {
+            if(confirm("자동완성기능을 중지하시겠습니까?")){
+                setCookie("klawAutoComUse", "unuse");
+                document.getElementById("autoOff").style.display = "";
+                document.getElementById("autoOn").style.display = "none";
+            }
+        }
+    }
+
+    //자동완성 기능 제거
+    function autoCompleteOff() {
+        $("#query").attr("autocomplete", "off");
+    }
+
+    /**
+     검색
+     **/
+    function goSearch(){
+        //검색어저장
+        saveSearchHistory();
+        //검색카테고리저장
+        saveSearchGubun();
+        $("#query").val($("#query").val().replaceAll("<", " ").replaceAll(">"," "));
+        $("#search").submit();
+    }
+
+    //검색 버튼 클릭시 - 필요시 각 페이지마다 override 해서 사용
+    function txtSearch(){
+        var urlName = '/LSW/schlPubRulSc.do';
+        var menuId = '11';
+        var subMenuId = '59';
+        var tabMenuId = '287';
+        var query = encodeURIComponent($("#query").val());
+        var isAsGubun = "IS";
+        var brdSeq = '';
+        var pageIndex = '';
+
+        if(urlName == 'information.do'|| urlName == 'OneLookInformation.do' || urlName == 'lawState.do') {
+            if(isAsGubun == 'IS') {
+                urlName = 'lsSc.do';
+                menuId = 1;
+                subMenuId = 15;
+                tabMenuId = 81;
+            } else if(isAsGubun == 'AS') {
+                urlName = 'unSc.do';
+                menuId = 391;
+                subMenuId = 395;
+                tabMenuId = 409;
+            }
+        }
+
+        if(urlName == '/LSW/lawPetitionView.do'){
+            return location.href = urlName+"?ctsClsCd=0&searchKeyword=&query="+query+"&brdSeq="+brdSeq+"&menuId="+menuId+  "&subMenuId=" +subMenuId+ "&pageIndex="+pageIndex;
+        }
+
+        location.href = urlName+"?menuId="+menuId+"&subMenuId="+subMenuId+"&tabMenuId="+tabMenuId+"&query="+query;
+    }
+
+    /**
+     * 상세검색 선택 옵션 개수 세팅
+     */
+    function setDetailCount() {
+        let $searchBox = $(".searchBox .detailBox");
+        let conSum = 0;
+
+        /**
+         * input과 연결된 label 문자열을 반환한다.
+         * input이 label 내부에 있는 경우와 label[for] 구조를 모두 처리한다.
+         */
+        function getLabelText($input, $scope) {
+            let $label = $input.closest("label");
+            let id = $input.attr("id");
+
+            if (!$label.length && id) {
+                $label = $scope.find("label[for]").filter(function () {
+                    return $(this).attr("for") === id;
+                }).first();
+            }
+
+            return $.trim($label.text()).replace(/\s+/g, " ");
+        }
+
+        $searchBox.find("dl").each(function () {
+            let $condition = $(this).find("dd");
+            let $conditionCheck = $condition.find('input[type="checkbox"]:enabled');
+            let $conditionSelect = $condition.find("select:enabled");
+            let $conditionRadio = $condition.find('input[type="radio"]:checked:enabled');
+            let $conditionText = $condition.find('input[type="text"]:not(#query):enabled');
+
+            if ($conditionCheck.length) {
+                /* checkbox 중 '전체'가 아닌 항목이 하나라도 체크됐을 때 1건 */
+                let hasCheckedCondition = $conditionCheck.filter(":checked").filter(function () {
+                    return getLabelText($(this), $condition) !== "전체";
+                }).length > 0;
+
+                if (hasCheckedCondition) {
+                    conSum += 1;
+                }
+
+            } else if ($conditionSelect.length) {
+                /* select의 선택값이 '전체' 또는 빈 값이 아닐 때 1건 */
+                let hasSelectedCondition = $conditionSelect.find("option:selected").filter(function () {
+                    let optionText = $.trim($(this).text()).replace(/\s+/g, " ");
+                    let optionValue = String($(this).val() || "");
+
+                    return optionText !== "전체" && optionValue !== "";
+                }).length > 0;
+
+                if (hasSelectedCondition) {
+                    conSum += 1;
+                }
+
+            } else if ($conditionRadio.length) {
+                /* radio의 선택된 label이 정확히 '포함'일 때 1건 */
+                let hasIncludedCondition = $conditionRadio.filter(function () {
+                    return getLabelText($(this), $condition) !== "전체";
+                }).length > 0;
+
+                if (hasIncludedCondition) {
+                    conSum += 1;
+                }
+
+            } else if ($conditionText.length) {
+                /* 검색어(query)를 제외한 text input에 값이 있을 때 1건 */
+                let hasTextCondition = $conditionText.filter(function () {
+                    return $.trim($(this).val()) !== "";
+                }).length > 0;
+
+                if (hasTextCondition) {
+                    conSum += 1;
+                }
+            }
+        });
+
+        // 반복문이 끝난 다음 최종 개수를 한 번만 설정한다.
+        $(".btnBottom em#detailCount").text(conSum);
+
+        return conSum;
+    }
+
+    $(function () {
+        let detailFieldSelector = [
+            ".searchBox .detailBox input",
+            ".searchBox .detailBox select"
+        ].join(", ");
+
+        // 이벤트가 중복 등록되지 않도록 namespace를 사용
+        $(document)
+            .off("input.detailCount change.detailCount", detailFieldSelector)
+            .on("input.detailCount change.detailCount", detailFieldSelector, function () {
+                setDetailCount();
+            });
+
+        // form reset은 실제 값이 초기화된 후 다시 계산
+        $(document)
+            .off("reset.detailCount", "form")
+            .on("reset.detailCount", "form", function () {
+                window.setTimeout(setDetailCount, 0);
+            });
+
+        // 최초 화면 진입 시 서버에서 넘어온 검색조건을 반영한다.
+        setDetailCount();
+    });
+
+    /*
+     * 초기화 버튼이 type="reset"이 아니라 별도 함수로 값을 지우는 구조라면
+     * 해당 초기화 함수의 마지막에서 setDetailCount()를 호출한다.
+     *
+     * 제외어처럼 버튼 클릭 후 별도 목록을 추가/삭제하는 UI도
+     * 추가/삭제 처리가 끝난 다음 setDetailCount()를 호출해야 한다.
+     */
+
+    /* 키보드 입력기 */
+    $(function(){
+        // 커서 위치 기억
+        $(document).on('input keyup click', '#query', '#bdyQuery', function(){
+            $(this).data('caret', this.selectionStart);
+        })
+
+        // 입력기 누르기 전 기억해둔 위치로 커서 복원
+        $(document).on('mousedown', '.searchKeyboard .keypad button', function(){
+            var input = $(this).closest('.searchKeyboard').find('input.keyboard').get(0);
+            if (!input) return;
+            var pos = $(input).data('caret');
+            if (pos == null || pos > input.value.length) pos = input.value.length;
+            input.setSelectionRange(pos, pos);
+        })
+    });
+</script>  
+   <!-- loading --> 
+   <div class="loading" role="status" aria-label="로딩 중" style="display:none;"> 
+    <span aria-hidden="true"></span> 
+    <span aria-hidden="true"></span> 
+    <span aria-hidden="true"></span> 
+   </div> 
+   <input id="netPrivateYn" type="hidden" value="N" /> 
+   <!-- // loading --> 
+   <div id="header"> 
+    <div class="top"> 
+     <p>이 누리집은 대한민국 공식 전자정부 누리집입니다.</p> 
+    </div> 
+    <!-- inner --> 
+    <div class="inner"> 
+     <h1><a href="/LSW/main.html" title="국가법령정보센터 메인페이지로 이동">법제처 국가법령정보센터</a></h1> 
+     <!-- gnb --> 
+     <div id="gnb"> 
+      <ul> 
+       <li> <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=15&amp;tabMenuId=81&amp;eventGubun=');saveSearchHistory();return false;"> 법령 </a> 
+        <dl> 
+         <dt>
+           법령 
+         </dt> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=15&amp;tabMenuId=81'); return false;"> 현행법령 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=17&amp;tabMenuId=93'); return false;"> 연혁법령 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=19&amp;tabMenuId=105'); return false;"> 근대법령 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/engLsSc.do?menuId=1&amp;subMenuId=21&amp;tabMenuId=117'); return false;"> 외국어번역 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=23&amp;tabMenuId=121'); return false;"> 최신법령 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/trtySc.do?menuId=1&amp;subMenuId=25&amp;tabMenuId=135'); return false;"> 조약 </a> 
+         </dd> 
+        </dl> </li> 
+       <li> <a href="javascript:;" onclick="goLinkUrl('/admRulSc.do?menuId=5&amp;subMenuId=41&amp;tabMenuId=183&amp;eventGubun=');saveSearchHistory();return false;"> 행정규칙 </a> 
+        <dl> 
+         <dt>
+           행정규칙 
+         </dt> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/admRulSc.do?menuId=5&amp;subMenuId=41&amp;tabMenuId=183'); return false;"> 현행행정규칙 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/admRulSc.do?menuId=5&amp;subMenuId=43&amp;tabMenuId=193'); return false;"> 연혁행정규칙 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/admRulSc.do?menuId=5&amp;subMenuId=45&amp;tabMenuId=203'); return false;"> 최신행정규칙 </a> 
+         </dd> 
+        </dl> </li> 
+       <li> <a href="javascript:;" onclick="goLinkUrl('/lsBylSc.do?menuId=9&amp;subMenuId=55&amp;tabMenuId=261&amp;eventGubun=');saveSearchHistory();return false;"> 별표ㆍ서식 </a> 
+        <dl> 
+         <dt>
+           별표ㆍ서식 
+         </dt> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lsBylSc.do?menuId=9&amp;subMenuId=55&amp;tabMenuId=261'); return false;"> 법령별표 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/admRulBylSc.do?menuId=9&amp;subMenuId=57&amp;tabMenuId=267'); return false;"> 행정규칙별표 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/ordinBylSc.do?menuId=9&amp;subMenuId=59&amp;tabMenuId=273'); return false;"> 자치법규별표 </a> 
+         </dd> 
+        </dl> </li> 
+       <li> <a href="javascript:;" onclick="goLinkUrl('/ordinSc.do?menuId=3&amp;subMenuId=27&amp;tabMenuId=139&amp;eventGubun=');saveSearchHistory();return false;"> 자치법규 </a> 
+        <dl> 
+         <dt>
+           자치법규 
+         </dt> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/ordinSc.do?menuId=3&amp;subMenuId=27&amp;tabMenuId=139'); return false;"> 현행자치법규 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/ordinSc.do?menuId=3&amp;subMenuId=31&amp;tabMenuId=151'); return false;"> 연혁자치법규 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/ordcSc.do?menuId=3&amp;subMenuId=37&amp;tabMenuId=169'); return false;"> 의견제시사례 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/ordinScNw.do?menuId=3&amp;subMenuId=35&amp;tabMenuId=161'); return false;"> 최신자치법규 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/ordinDelegationSc.do?menuId=3&amp;subMenuId=29&amp;tabMenuId=149'); return false;"> 필수 자치법규 마련현황 </a> 
+         </dd> 
+        </dl> </li> 
+       <li> <a href="javascript:;" onclick="goLinkUrl('/schlPubRulSc.do?menuId=13&amp;subMenuId=63&amp;tabMenuId=285&amp;eventGubun=');saveSearchHistory();return false;"> 정관ㆍ규정 등 </a> 
+        <dl> 
+         <dt>
+           정관ㆍ규정 등 
+         </dt> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/schlPubRulSc.do?menuId=13&amp;subMenuId=63&amp;tabMenuId=285'); return false;"> 공공기관 정관ㆍ규정 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/schlPubRulSc.do?menuId=13&amp;subMenuId=61&amp;tabMenuId=279'); return false;"> 대학 규칙ㆍ규정 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/schlPubRulSc.do?menuId=13&amp;subMenuId=467&amp;tabMenuId=509'); return false;"> 지방공사ㆍ공단 등 규정 </a> 
+         </dd> 
+        </dl> </li> 
+       <li> <a href="javascript:;" onclick="goLinkUrl('/precSc.do?menuId=7&amp;subMenuId=47&amp;tabMenuId=213&amp;eventGubun=');saveSearchHistory();return false;"> 판례ㆍ해석례 등 </a> 
+        <dl> 
+         <dt>
+           판례ㆍ해석례 등 
+         </dt> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/precSc.do?menuId=7&amp;subMenuId=47&amp;tabMenuId=213'); return false;"> 판례 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/detcSc.do?menuId=7&amp;subMenuId=49&amp;tabMenuId=225'); return false;"> 헌재결정례 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/expcSc.do?menuId=7&amp;subMenuId=51&amp;tabMenuId=237'); return false;"> 법제처해석례 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/deccSc.do?menuId=7&amp;subMenuId=53&amp;tabMenuId=249'); return false;"> 행정심판재결례 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/cgmExpcSc.do?menuId=7&amp;subMenuId=729&amp;tabMenuId=733'); return false;"> 중앙부처 1차 해석 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/decsnDocSc.do?menuId=7&amp;subMenuId=713&amp;tabMenuId=715'); return false;"> 위원회결정문 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/baiPvcsSc.do?menuId=7&amp;subMenuId=765&amp;tabMenuId=767'); return false;"> 감사원 사전컨설팅 의견서 </a> 
+         </dd> 
+        </dl> </li> 
+       <li> <a href="javascript:;" onclick="goLinkUrl('/lawInfoBriefList.do?menuId=803&amp;subMenuId=805&amp;eventGubun=');saveSearchHistory();return false;"> 그밖의 법령정보 </a> 
+        <dl> 
+         <dt>
+           그밖의 법령정보 
+         </dt> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lawInfoBriefList.do?menuId=803&amp;subMenuId=805'); return false;"> 법령정보 브리핑 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lsTrmSc.do?menuId=803&amp;subMenuId=65'); return false;"> 법령용어 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/lbook/lbListR.do?menuId=803&amp;subMenuId=67&amp;tabMenuId=293'); return false;"> 전자법령집 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/calendarSc.do?menuId=803&amp;subMenuId=69'); return false;"> 법령캘린더 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/abrvSc.do?menuId=803&amp;subMenuId=71&amp;tabMenuId=295'); return false;"> 법률명약칭 </a> 
+         </dd> 
+         <dd> 
+          <a href="javascript:;" onclick="goLinkUrl('/information.do?menuId=803&amp;subMenuId=863&amp;tabMenuId=865'); return false;"> 서비스 안내 </a> 
+         </dd> 
+        </dl> </li> 
+      </ul> 
+     </div> 
+     <!--// gnb --> 
+     <a href="/LSW/main.html" class="btnHome">메인으로 이동</a> 
+     <a href="javascript:void(0)" class="btnSiteMap">전체메뉴</a> 
+     <!-- util --> 
+     <div class="util"> 
+      <ul> 
+       <li id="userName"></li> 
+       <li id="loginLogout"><a id="logIn" href="/LSW/login.do">로그인</a></li> 
+       <li id="memberJoin"><a id="memberEnter" href="/LSW/identifySelect.do" title="회원가입">회원가입</a></li> 
+       <li><a href="/LSW/eng/engMain.do?eventGubun=060124" target="_blank" title="새창열림">English</a></li> 
+      </ul> 
+      <div> 
+       <button type="button" class="btnMinus">글자 축소</button> 
+       <span>100%</span> 
+       <button type="button" class="btnPlus">글자 확대</button> 
+      </div> 
+     </div> 
+     <!--// util --> 
+     <!-- allMenu --> 
+     <div class="allMenu"> 
+      <!-- inner --> 
+      <div class="inner"> 
+       <p class="logo">법제처 국가법령정보센터</p> 
+       <!-- sesrchTop --> 
+       <div class="sesrchTop"> 
+        <input type="text" placeholder="검색어를 입력하세요." title="검색어" /> 
+        <button type="button">검색</button> 
+       </div> 
+       <!--// sesrchTop --> 
+       <ul> 
+        <li> <a href="javascript:;">법령</a> 
+         <dl> 
+          <dt>
+           법령
+          </dt> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=15&amp;tabMenuId=81'); return false;"> 현행법령 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=17&amp;tabMenuId=93'); return false;"> 연혁법령 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=19&amp;tabMenuId=105'); return false;"> 근대법령 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/engLsSc.do?menuId=1&amp;subMenuId=21&amp;tabMenuId=117'); return false;"> 외국어번역 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lsSc.do?menuId=1&amp;subMenuId=23&amp;tabMenuId=121'); return false;"> 최신법령 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/trtySc.do?menuId=1&amp;subMenuId=25&amp;tabMenuId=135'); return false;"> 조약 </a> 
+          </dd> 
+         </dl> </li> 
+        <li> <a href="javascript:;">행정규칙</a> 
+         <dl> 
+          <dt>
+           행정규칙
+          </dt> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/admRulSc.do?menuId=5&amp;subMenuId=41&amp;tabMenuId=183'); return false;"> 현행행정규칙 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/admRulSc.do?menuId=5&amp;subMenuId=43&amp;tabMenuId=193'); return false;"> 연혁행정규칙 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/admRulSc.do?menuId=5&amp;subMenuId=45&amp;tabMenuId=203'); return false;"> 최신행정규칙 </a> 
+          </dd> 
+         </dl> </li> 
+        <li> <a href="javascript:;">별표ㆍ서식</a> 
+         <dl> 
+          <dt>
+           별표ㆍ서식
+          </dt> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lsBylSc.do?menuId=9&amp;subMenuId=55&amp;tabMenuId=261'); return false;"> 법령별표 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/admRulBylSc.do?menuId=9&amp;subMenuId=57&amp;tabMenuId=267'); return false;"> 행정규칙별표 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/ordinBylSc.do?menuId=9&amp;subMenuId=59&amp;tabMenuId=273'); return false;"> 자치법규별표 </a> 
+          </dd> 
+         </dl> </li> 
+        <li> <a href="javascript:;">자치법규</a> 
+         <dl> 
+          <dt>
+           자치법규
+          </dt> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/ordinSc.do?menuId=3&amp;subMenuId=27&amp;tabMenuId=139'); return false;"> 현행자치법규 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/ordinSc.do?menuId=3&amp;subMenuId=31&amp;tabMenuId=151'); return false;"> 연혁자치법규 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/ordcSc.do?menuId=3&amp;subMenuId=37&amp;tabMenuId=169'); return false;"> 의견제시사례 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/ordinScNw.do?menuId=3&amp;subMenuId=35&amp;tabMenuId=161'); return false;"> 최신자치법규 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/ordinDelegationSc.do?menuId=3&amp;subMenuId=29&amp;tabMenuId=149'); return false;"> 필수 자치법규 마련현황 </a> 
+          </dd> 
+         </dl> </li> 
+        <li> <a href="javascript:;">정관ㆍ규정 등</a> 
+         <dl> 
+          <dt>
+           정관ㆍ규정 등
+          </dt> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/schlPubRulSc.do?menuId=13&amp;subMenuId=63&amp;tabMenuId=285'); return false;"> 공공기관 정관ㆍ규정 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/schlPubRulSc.do?menuId=13&amp;subMenuId=61&amp;tabMenuId=279'); return false;"> 대학 규칙ㆍ규정 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/schlPubRulSc.do?menuId=13&amp;subMenuId=467&amp;tabMenuId=509'); return false;"> 지방공사ㆍ공단 등 규정 </a> 
+          </dd> 
+         </dl> </li> 
+        <li> <a href="javascript:;">판례ㆍ해석례 등</a> 
+         <dl> 
+          <dt>
+           판례ㆍ해석례 등
+          </dt> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/precSc.do?menuId=7&amp;subMenuId=47&amp;tabMenuId=213'); return false;"> 판례 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/detcSc.do?menuId=7&amp;subMenuId=49&amp;tabMenuId=225'); return false;"> 헌재결정례 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/expcSc.do?menuId=7&amp;subMenuId=51&amp;tabMenuId=237'); return false;"> 법제처해석례 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/deccSc.do?menuId=7&amp;subMenuId=53&amp;tabMenuId=249'); return false;"> 행정심판재결례 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/cgmExpcSc.do?menuId=7&amp;subMenuId=729&amp;tabMenuId=733'); return false;"> 중앙부처 1차 해석 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/decsnDocSc.do?menuId=7&amp;subMenuId=713&amp;tabMenuId=715'); return false;"> 위원회결정문 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/baiPvcsSc.do?menuId=7&amp;subMenuId=765&amp;tabMenuId=767'); return false;"> 감사원 사전컨설팅 의견서 </a> 
+          </dd> 
+         </dl> </li> 
+        <li> <a href="javascript:;">그밖의 법령정보</a> 
+         <dl> 
+          <dt>
+           그밖의 법령정보
+          </dt> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lawInfoBriefList.do?menuId=803&amp;subMenuId=805'); return false;"> 법령정보 브리핑 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lsTrmSc.do?menuId=803&amp;subMenuId=65'); return false;"> 법령용어 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/lbook/lbListR.do?menuId=803&amp;subMenuId=67&amp;tabMenuId=293'); return false;"> 전자법령집 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/calendarSc.do?menuId=803&amp;subMenuId=69'); return false;"> 법령캘린더 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/abrvSc.do?menuId=803&amp;subMenuId=71&amp;tabMenuId=295'); return false;"> 법률명약칭 </a> 
+          </dd> 
+          <dd> 
+           <a href="javascript:;" onclick="goLinkUrl('/information.do?menuId=803&amp;subMenuId=863&amp;tabMenuId=865'); return false;"> 서비스 안내 </a> 
+          </dd> 
+         </dl> </li> 
+       </ul> 
+       <button type="button" class="btnClose">닫기</button> 
+      </div> 
+      <!--// inner --> 
+     </div> 
+     <!--// allMenu --> 
+    </div> 
+    <!--// inner --> 
+   </div> 
+   <!-- modernLawPop --> 
+   <div id="modernLawPop" class="modernLawPop layerPop"> 
+    <div class="inner"> 
+     <strong class="tit">근대법령 안내</strong> 
+     <div class="cont"> 
+      <p> 국가법령정보센터에서 찾을 수 없는 근대법령은 <a href="http://dl.nanet.go.kr/index.do" target="_blank" title="국회도서관 홈페이지"><strong>국회도서관</strong></a>을 이용해서 찾아보실 수 있습니다.<br /> 아래 <strong>바로가기를 클릭</strong>하시면 바로 확인이 가능합니다. </p> 
+      <div class="grayBox"> 
+       <ul class="dotList"> 
+        <li><a href="http://dl.nanet.go.kr/SearchDetailView.do?cn=MONO1198018771" target="_blank">現行大韓法規類纂 [현행대한법규유찬]</a></li> 
+        <li><a href="http://dl.nanet.go.kr/SearchDetailView.do?cn=OLDP1000000445" target="_blank">法規類編(及)續. 冊1-2 [법규유편(급)속, 책 1-2]</a></li> 
+        <li><a href="http://dl.nanet.go.kr/SearchDetailView.do?cn=OLDP1201200012" target="_blank">法規類編(及)續. 冊3-4 [법규유편(급)속, 책 3-4]</a></li> 
+        <li><a href="http://dl.nanet.go.kr/SearchDetailView.do?cn=OLDP1201200013" target="_blank">法規類編(及)續. 冊5-7 [법규유편(급)속, 책 5-7]</a></li> 
+        <li><a href="http://dl.nanet.go.kr/SearchDetailView.do?cn=OLDP1201200014" target="_blank">法規類編(及)續. 冊8-9 [법규유편(급)속, 책 8-9]</a></li> 
+        <li><a href="http://dl.nanet.go.kr/SearchDetailView.do?cn=OLDP1196001011" target="_blank">(現行)韓國法典 [(현행)한국법전]</a></li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div class="btnBottom right"> 
+      <button class="btn btnWhite btnSm btnLs" type="button" onclick="modernLawPop_prd(1);">하루동안 보지 않기</button> 
+      <button class="btn btnWhite btnSm btnLs" type="button" onclick="modernLawPop_prd(7);">일주일간 보지 않기</button> 
+      <button class="btn btnInBlue btnSm" type="button" onclick="fn_layer_close(this)">닫기</button> 
+     </div> 
+     <a href="javascript:void(0);" onclick="modernLawPop_prd(0, this);">닫기</a> 
+    </div> 
+   </div> 
+   <!-- modernLawPop -->   
+   <!-- //header --> 
+   <!-- container --> 
+   <div id="container"> 
+    <!-- contents --> 
+    <div class="contents">    
+     <script type="text/javascript" src="/LSW/assets/js/common/commSc.js"></script> 
+     <script type="text/javascript" src="/LSW/assets/js/common/common-ex.js"></script> 
+     <script type="text/javascript" src="/LSW/assets/js/schlpubrul/schlpubrul.js"></script> 
+     <script type="text/javascript">
+
+        //<editor-fold desc="검색 조건 초기화">
+        function resetInput(){
+            // 전체 입력값 비우기
+            clearInput();
+
+            $("#chk0101").prop("checked", true);
+        }
+        //</editor-fold>
+
+        //form submit 전에 작동하는 함수
+        function chkBeforeSubmit() {
+            //유효성 체크 넣어야함
+            
+            //규정구분(현행/연혁)
+            setCbxVal('nwYn');
+            return true;
+        }
+    </script>        
+     <h2>자치법규별표</h2> 
+     <button type="button" class="btnBack">이전 페이지</button> 
+     <!-- location --> 
+     <ul class="location"> 
+      <li><a href="/LSW/main.html">HOME</a></li> 
+      <li> <button type="button">자치법규별표</button> 
+       <ul> 
+       </ul> </li> 
+     </ul> 
+     <!--// location -->   
+     <!--
+* 파   일   명 : commonDtlSch.jsp
+* 기        능 :  상세검색 팝업모음
+* history영역 :	2016. 06. 25. 레이어 고도화
+-->   
+     <!-- 소관부처 상세설정 팝업창 --> 
+     <div id="layer_agency" class="layerPop" style="display: none;"> 
+      <div class="inner" style="width: 860px;"> 
+       <strong class="tit">소관부처</strong> 
+       <div class="cont" tabindex="0"> 
+        <!-- detailCheck --> 
+        <div class="detailCheck"> 
+         <dl> 
+          <dt>
+           부처
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="group1" name="group1" /><label for="group1">전체</label></span> 
+           <input type="checkbox" id="group1_hidden" name="group1" class="cptOfis cptOfisCbxs" value="" style="display: none" checked="" />
+           <label for="group1_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           청
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="group2" name="group2" /><label for="group2">전체</label></span> 
+           <input type="checkbox" id="group2_hidden" name="group2" class="cptOfis cptOfisCbxs" value="" style="display: none" checked="" />
+           <label for="group2_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           위원회
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="group3" name="group3" /><label for="group3">전체</label></span> 
+           <input type="checkbox" id="group3_hidden" name="group3" class="cptOfis cptOfisCbxs" value="" style="display: none" checked="" />
+           <label for="group3_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           헌법기관
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="group4" name="group4" /><label for="group4">전체</label></span> 
+           <input type="checkbox" id="group4_hidden" name="group4" class="cptOfis cptOfisCbxs" value="" style="display: none" checked="" />
+           <label for="group4_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           기타
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="group5" name="group5" /><label for="group5">전체</label></span> 
+           <input type="checkbox" id="group5_hidden" name="group5" class="cptOfis cptOfisCbxs" value="" style="display: none" checked="" />
+           <label for="group5_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+        </div> 
+        <!-- // detailCheck --> 
+       </div> 
+       <!-- btnBottom --> 
+       <div class="btnBottom right"> 
+        <button class="btn btnWhite btn btnLg" type="button" onclick="fn_layer_close(this)">취소</button> 
+        <button class="btn btnNavy btn btnLg" type="button" onclick="fn_layer_close(this)">확인</button> 
+       </div> 
+       <!--// btnBottom --> 
+       <a href="javascript:void(0)" onclick="fn_layer_close(this)">닫기</a> 
+      </div> 
+     </div> 
+     <!--// 소관부처 상세설정 팝업창 --> 
+     <!-- 참조법령 팝업 --> 
+     <div id="layer_refLaw" class="layerPop"> 
+      <div class="inner"> 
+       <strong class="tit">참조법령</strong> 
+       <div class="cont"> 
+        <!-- searchBox --> 
+        <div class="searchBox"> 
+         <dl class="full"> 
+          <dt>
+           법령명
+          </dt> 
+          <dd> 
+           <div class="withBtn"> 
+            <input type="text" title="법령명" placeholder="법령명을 입력하십시오" id="lsBasicDts_layer" value="" onkeyup="setLsBasicDtsQuery(this.id);" onkeydown="if(event.key === 'Enter'){searchBasicDts(1);}" /> 
+            <button class="btn btnSearch" type="button" onclick="searchBasicDts(1);"><span>검색</span></button> 
+           </div> 
+          </dd> 
+         </dl> 
+        </div> 
+        <!--// searchBox --> 
+        <!-- listTop --> 
+        <div class="listTop"> 
+         <!-- left --> 
+         <div class="left"> 
+          <p class="total">총 <span id="basicDtsList_totCnt">0</span>건</p> 
+         </div> 
+         <!--// left --> 
+        </div> 
+        <!--// listTop --> 
+        <!-- listTable --> 
+        <div class="listTable layoutFixed"> 
+         <table> 
+          <caption>
+           참조법령 리스트
+          </caption> 
+          <colgroup> 
+           <col style="width:7%" /> 
+           <col style="width:auto" /> 
+          </colgroup> 
+          <thead> 
+           <tr> 
+            <th scope="col">번호</th> 
+            <th scope="col">법령명</th> 
+           </tr> 
+          </thead> 
+          <tbody id="basicDtsList"> 
+          </tbody> 
+         </table> 
+        </div> 
+        <!-- listTable --> 
+        <!-- paging --> 
+        <div class="paging" id="basicDtsList_paging"> 
+        </div> 
+        <!--// paging --> 
+       </div> 
+       <a href="javascript:void(0)" onclick="fn_layer_close(this)">닫기</a> 
+      </div> 
+     </div> 
+     <!-- // 참조법령 팝업 --> 
+     <div id="layer_nation" class="layerPop" style="display: none;"> 
+      <div class="inner" style="width: 860px;"> 
+       <strong class="tit">국가</strong> 
+       <div class="cont" tabindex="0"> 
+        <!-- detailCheck --> 
+        <div class="detailCheck"> 
+         <dl> 
+          <dt>
+           아시아
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="nation_group1" name="nation_group1" /><label for="nation_group1">전체</label></span> 
+           <input type="checkbox" id="nation_group1_hidden" name="nation_group1" class="natCds natCdsCbxs" value="" style="display: none" checked="" />
+           <label for="nation_group1_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           아프리카
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="nation_group2" name="nation_group2" /><label for="nation_group2">전체</label></span> 
+           <input type="checkbox" id="nation_group2_hidden" name="nation_group2" class="natCds natCdsCbxs" value="" style="display: none" checked="" />
+           <label for="nation_group2_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           유럽
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="nation_group3" name="nation_group3" /><label for="nation_group3">전체</label></span> 
+           <input type="checkbox" id="nation_group3_hidden" name="nation_group3" class="natCds natCdsCbxs" value="" style="display: none" checked="" />
+           <label for="nation_group3_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           북아메리카
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="nation_group4" name="nation_group4" /><label for="nation_group4">전체</label></span> 
+           <input type="checkbox" id="nation_group4_hidden" name="nation_group4" class="natCds natCdsCbxs" value="" style="display: none" checked="" />
+           <label for="nation_group4_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           남아메리카
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="nation_group5" name="nation_group5" /><label for="nation_group5">전체</label></span> 
+           <input type="checkbox" id="nation_group5_hidden" name="nation_group5" class="natCds natCdsCbxs" value="" style="display: none" checked="" />
+           <label for="nation_group5_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           오세아니아
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="nation_group6" name="nation_group6" /><label for="nation_group6">전체</label></span> 
+           <input type="checkbox" id="nation_group6_hidden" name="nation_group6" class="natCds natCdsCbxs" value="" style="display: none" checked="" />
+           <label for="nation_group6_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+         <dl> 
+          <dt>
+           기타
+          </dt> 
+          <dd> 
+           <span class="checked checkAll"><input type="checkbox" id="nation_group7" name="nation_group7" /><label for="nation_group7">전체</label></span> 
+           <input type="checkbox" id="nation_group7_hidden" name="nation_group7" class="natCds natCdsCbxs" value="" style="display: none" checked="" />
+           <label for="nation_group7_hidden" style="display:none">전체</label> 
+          </dd> 
+         </dl> 
+        </div> 
+        <!-- // detailCheck --> 
+       </div> 
+       <!-- btnBottom --> 
+       <div class="btnBottom right"> 
+        <button class="btn btnWhite btn btnLg" type="button" onclick="fn_layer_close(this)">취소</button> 
+        <button class="btn btnNavy btn btnLg" type="button" onclick="fn_layer_close(this)">확인</button> 
+       </div> 
+       <!--// btnBottom --> 
+       <a href="javascript:void(0)" onclick="fn_layer_close(this)">닫기</a> 
+      </div> 
+     </div>   
+     <!-- searchWrap --> 
+     <div class="searchWrap"> 
+      <!-- 조회 폼 --> 
+      <form id="scFrm" name="scFrm" action="schlPubRulSc.do" method="get" onsubmit="chkBeforeSubmit(); removeEmptyParams(this);"> 
+       <input type="hidden" id="frm_menuId" name="menuId" value="11" /> 
+       <input type="hidden" id="frm_subMenuId" name="subMenuId" value="59" /> 
+       <input type="hidden" id="frm_tabMenuId" name="tabMenuId" value="287" /> 
+       <input type="hidden" id="frm_tabMenuIdx" name="tabMenuIdx" value="1" /> 
+       <input type="hidden" id="frm_section" name="section" value="schlPubRulNm" /> 
+       <input type="hidden" id="frm_outmax" name="outmax" value="50" /> 
+       <input class="setTabDefault" type="hidden" id="frm_pg" name="pg" value="1" /> 
+       <input class="setTabDefault" type="hidden" id="frm_selSort" name="selSort" value="10asc" /> 
+       <input class="setDefault" type="hidden" id="frm_query" name="query" value="발명" /> 
+       <input class="setDefault" type="hidden" id="frm_nwYn" name="nwYn" value="Y" /> 
+       <input class="setDefault" type="hidden" id="frm_orgCd" name="orgCd" value="" /> 
+      </form> 
+      <!-- inner --> 
+      <div class="inner"> 
+       <!-- searchBox --> 
+       <div class="searchBox open           "> 
+        <!-- 검색창 --> 
+        <dl class="full"> 
+         <dt>
+          검색어 
+          <!-- tipBtn --> 
+          <div class="tipBtn"> 
+           <button type="button" class="btnTooltip v2"><span class="blind">검색어 입력 관련 툴팁 보기</span></button> 
+           <div class="tooltipCont"> 
+            <div class="inner"> 
+             <ul class="dotList"> 
+              <li>AND 검색 : *, &amp;, blank(공백)</li> 
+              <li>OR 검색 : +, |</li> 
+              <li>문자열 검색 : 쌍따옴표(“ ”)</li> 
+             </ul> 
+            </div> 
+            <button type="button" class="btnTooltipCls"><span class="blind">닫기</span></button> 
+           </div> 
+          </div> 
+          <!-- //tipBtn --> 
+         </dt> 
+         <dd> 
+          <input type="text" placeholder="검색어를 입력하십시오" id="query" title="검색어" value="발명" oninput="setFrm('input',this.id)" onkeydown="setFrm('input',this.id);if(event.key === 'Enter'){$('#frm_pg').val('1'); $('#scFrm').submit(); }" class="keyboard" /> 
+         </dd> 
+        </dl> 
+        <!--// 검색창 --> 
+        <div class="mPop" pop-title="검색조건"> 
+         <div class="detailBox inner"> 
+          <dl> 
+           <dt>
+            규정구분
+           </dt> 
+           <dd> 
+            <span class="checked"> <input type="radio" class="nwYn" name="chk01" id="chk0101" checked="" value="Y" /><label for="chk0101">현행</label> </span> 
+            <span class="checked"> <input type="radio" class="nwYn" name="chk01" id="chk0102" value="N" /><label for="chk0102">연혁</label> </span> 
+           </dd> 
+          </dl> 
+          <dl> 
+           <dt>
+            기관
+           </dt> 
+           <dd> 
+            <label for="orgCd" class="blind"></label> 
+            <select id="orgCd" onclick="setFrm('select',this.id);"> <option value="" selected="selected">전체</option> <option value="B553922">(재)대한건설기계안전관리원</option> <option value="B552947">(재)연구개발특구진흥재단</option> <option value="B552857">(재)우체국시설관리단</option> <option value="B553804">(재)장애인기업종합지원센터</option> <option value="B553436">(재)중소기업연구원</option> <option value="B553699">(재)한국저작권보호원</option> <option value="B552525">(주)강원랜드</option> <option value="B553912">(주)에스알</option> <option value="B551494">(주)한국가스기술공사</option> <option value="B550402">88관광개발(주)</option> <option value="B552130">가축위생방역지원본부</option> <option value="B551191">강원대학교병원</option> <option value="B552632">강원대학교치과병원</option> <option value="B551182">건강보험심사평가원</option> <option value="B552711">건설근로자공제회</option> <option value="B554385">건축공간연구원</option> <option value="B553062">게임물관리위원회</option> <option value="B550484">경북대학교병원</option> <option value="B553655">경북대학교치과병원</option> <option value="B554581">경상국립대학교병원</option> <option value="B551541">경제인문사회연구회</option> <option value="B554453">공간정보품질관리원</option> <option value="B552640">공무원연금공단</option> <option value="B553909">과학기술사업화진흥원</option> <option value="B090039">과학기술정책연구원</option> <option value="B550935">광주과학기술원</option> <option value="B553455">국가과학기술연구회</option> <option value="B553438">국가유산진흥원</option> <option value="B554334">국가철도공단</option> <option value="B552881">국가평생교육진흥원</option> <option value="B553991">국립공원공단</option> <option value="B553196">국립광주과학관</option> <option value="B553508">국립낙동강생물자원관</option> <option value="B553021">국립대구과학관</option> <option value="B552854">국립박물관문화재단</option> <option value="B553563">국립부산과학관</option> <option value="B553084">국립생태원</option> <option value="B553558">국립아시아문화전당재단</option> <option value="B551172">국립암센터</option> <option value="B552657">국립중앙의료원</option> <option value="1371577">국립한글박물관</option> <option value="B554222">국립항공박물관</option> <option value="B553496">국립해양박물관</option> <option value="B553482">국립해양생물자원관</option> <option value="B554352">국립호남권생물자원관</option> <option value="B550928">국민건강보험공단</option> <option value="B552015">국민연금공단</option> <option value="B550234">국방과학연구소</option> <option value="B551544">국방기술품질원</option> <option value="B553466">국방전직교육원</option> <option value="B551024">국제방송교류재단</option> <option value="B552860">국제식물검역인증원</option> <option value="B552989">국토교통과학기술진흥원</option> <option value="B554390">국토안전관리원</option> <option value="B090029">국토연구원</option> <option value="B552719">그랜드코리아레저(주)</option> <option value="B490001">근로복지공단</option> <option value="B553694">기술보증기금</option> <option value="B552824">기초과학연구원</option> <option value="B552871">남북교류협력지원협회</option> <option value="B552146">노사발전재단</option> <option value="B552895">농림수산식품교육문화정보원</option> <option value="B553784">농림식품기술기획평가원</option> <option value="B553441">농업정책보험금융원</option> <option value="B552467">대구경북과학기술원</option> <option value="B552883">대구경북첨단의료산업진흥재단</option> <option value="B090003">대외경제정책연구원</option> <option value="B410001">대한무역투자진흥공사</option> <option value="B270001">대한법률구조공단</option> <option value="B410004">대한석탄공사</option> <option value="B551551">대한장애인체육회</option> <option value="B460004">대한적십자사</option> <option value="B551013">대한체육회</option> <option value="B551001">독립기념관</option> <option value="B551961">동북아역사재단</option> <option value="B552135">무역안보관리원</option> <option value="B551213">민주화운동기념사업회</option> <option value="B550554">부산대학교병원</option> <option value="B552853">부산대학교치과병원</option> <option value="B551220">부산항만공사</option> <option value="B552635">사립학교교직원연금공단</option> <option value="B090008">산업연구원</option> <option value="B554010">새만금개발공사</option> <option value="B553701">서민금융진흥원</option> <option value="B550297">서울대학교병원</option> <option value="B551406">서울대학교치과병원</option> <option value="B551014">서울올림픽기념국민체육진흥공단</option> <option value="B552986">세종학당재단</option> <option value="B553077">소상공인시장진흥공단</option> <option value="B551378">수도권매립지관리공사</option> <option value="B553505">시청자미디어재단</option> <option value="B552995">식품안전정보원</option> <option value="B190016">신용보증기금</option> <option value="B552473">신용보증재단중앙회</option> <option value="B554044">아동권리보장원</option> <option value="B552782">여수광양항만공사</option> <option value="B551008">영상물등급위원회</option> <option value="B551004">영화진흥위원회</option> <option value="B190017">예금보험공사</option> <option value="B552867">예술경영지원센터</option> <option value="B551005">예술의전당</option> <option value="B552884">오송첨단의료산업진흥재단</option> <option value="B552886">우체국금융개발원</option> <option value="B552907">우체국물류지원단</option> <option value="B553562">울산과학기술원</option> <option value="B551938">울산항만공사</option> <option value="B554584">의료기관평가인증원</option> <option value="B551177">인천국제공항공사</option> <option value="B551504">인천항만공사</option> <option value="B553448">일제강제동원피해자지원재단</option> <option value="B553958">재단법인 국가생명윤리정책원</option> <option value="B552661">재단법인 국악방송</option> <option value="B554245">재단법인 축산환경관리원</option> <option value="B553915">재단법인 한국에너지재단</option> <option value="B551387">재단법인 한국특허정보원</option> <option value="B554454">재단법인건설기술교육원</option> <option value="B554797">재단법인한국특허기술진흥원</option> <option value="B554958">재외동포협력센터</option> <option value="B550528">전남대학교병원</option> <option value="B551952">전북대학교병원</option> <option value="B290004">전쟁기념사업회</option> <option value="B552551">정보통신산업진흥원</option> <option value="B552126">정보통신정책연구원</option> <option value="B552634">정부법무공단</option> <option value="B551391">제주국제자유도시개발센터</option> <option value="B551190">제주대학교병원</option> <option value="B553917">주식회사 공영홈쇼핑</option> <option value="B552672">주택관리공단(주)</option> <option value="B553511">주택도시보증공사</option> <option value="B552104">중소기업기술정보진흥원</option> <option value="B190021">중소기업은행</option> <option value="B554009">중소벤처기업진흥공단</option> <option value="B552735">창업진흥원</option> <option value="B552679">축산물품질평가원</option> <option value="B550589">충남대학교병원</option> <option value="B550590">충북대학교병원</option> <option value="B552709">코레일관광개발(주)</option> <option value="B552692">코레일네트웍스(주)</option> <option value="B552804">코레일로지스(주)</option> <option value="B552742">코레일유통(주)</option> <option value="B552859">코레일테크(주)</option> <option value="B552570">태권도진흥재단</option> <option value="B010002">통일연구원</option> <option value="B552417">학교법인 한국기술교육대학교</option> <option value="B552647">학교법인한국전력국제원자력대학원대학교</option> <option value="B552014">학교법인한국폴리텍</option> <option value="B551210">한국가스공사</option> <option value="B410019">한국가스안전공사</option> <option value="B090001">한국개발연구원</option> <option value="B553099">한국건강가정진흥원</option> <option value="B553430">한국건강증진개발원</option> <option value="B090023">한국건설기술연구원</option> <option value="B554364">한국고용노동교육원</option> <option value="B551904">한국고용정보원</option> <option value="B552143">한국고전번역원</option> <option value="B554231">한국공공조직은행</option> <option value="B552668">한국공예디자인문화진흥원</option> <option value="B552037">한국공정거래조정원</option> <option value="B551178">한국공항공사</option> <option value="B550936">한국과학기술기획평가원(KISTEP)</option> <option value="B090032">한국과학기술연구원</option> <option value="B551186">한국과학기술정보연구원</option> <option value="B552111">한국과학창의재단</option> <option value="B551011">한국관광공사</option> <option value="B554644">한국광해광업공단</option> <option value="B090027">한국교육개발원</option> <option value="B090007">한국교육과정평가원</option> <option value="B550629">한국교육학술정보원</option> <option value="B553881">한국교통안전공단</option> <option value="B552071">한국교통연구원</option> <option value="B554028">한국국방연구원</option> <option value="B260004">한국국제교류재단</option> <option value="B552038">한국국제보건의료재단</option> <option value="B260003">한국국제협력단</option> <option value="B553501">한국국토정보공사</option> <option value="B350011">한국기계연구원</option> <option value="B553789">한국기상산업기술원</option> <option value="B551364">한국기초과학지원연구원</option> <option value="B552911">한국나노기술원</option> <option value="B551893">한국남동발전(주)</option> <option value="B552520">한국남부발전(주)</option> <option value="B090012">한국노동연구원</option> <option value="B552474">한국노인인력개발원</option> <option value="B552845">한국농수산식품유통공사</option> <option value="B552149">한국농어촌공사</option> <option value="B554729">한국농업기술진흥원</option> <option value="B553996">한국데이터산업진흥원</option> <option value="B500004">한국도로공사</option> <option value="B554580">한국도로공사서비스(주)</option> <option value="B555234">한국도로교통공단</option> <option value="B553027">한국도박문제예방치유원</option> <option value="B552070">한국동서발전(주)</option> <option value="B553662">한국등산트레킹지원센터</option> <option value="B551365">한국디자인진흥원</option> <option value="B552743">한국로봇산업진흥원</option> <option value="B551015">한국마사회</option> <option value="B550030">한국마약퇴치운동본부</option> <option value="B552696">한국무역보험공사</option> <option value="B551940">한국문화관광연구원</option> <option value="B551463">한국문화예술교육진흥원</option> <option value="B551510">한국문화예술위원회</option> <option value="B553457">한국문화정보원</option> <option value="B550358">한국문화진흥주식회사</option> <option value="B550576">한국발명진흥회</option> <option value="B552898">한국방송광고진흥공사</option> <option value="B552729">한국방송통신전파진흥원</option> <option value="B552684">한국법무보호복지공단</option> <option value="B090015">한국법제연구원</option> <option value="B552477">한국벤처투자</option> <option value="B554717">한국보건복지인재원</option> <option value="B090011">한국보건사회연구원</option> <option value="B551174">한국보건산업진흥원</option> <option value="B552145">한국보건의료연구원</option> <option value="B551029">한국보건의료인국가시험원</option> <option value="B551202">한국보훈복지의료공단</option> <option value="B554388">한국부동산원</option> <option value="B340004">한국사학진흥재단</option> <option value="B554287">한국사회보장정보원</option> <option value="B460014">한국사회복지협의회</option> <option value="B552745">한국사회적기업진흥원</option> <option value="B553714">한국산림복지진흥원</option> <option value="B551951">한국산업기술시험원</option> <option value="B552536">한국산업기술진흥원</option> <option value="B552534">한국산업기술평가관리원</option> <option value="B550624">한국산업단지공단</option> <option value="B552468">한국산업안전보건공단</option> <option value="B190030">한국산업은행</option> <option value="B490007">한국산업인력공단</option> <option value="B551891">한국상하수도협회</option> <option value="B551703">한국생명공학연구원</option> <option value="B090021">한국생산기술연구원</option> <option value="B552522">한국서부발전(주)</option> <option value="B410005">한국석유공사</option> <option value="B552532">한국석유관리원</option> <option value="B552539">한국세라믹기술원</option> <option value="B552486">한국소방산업기술원</option> <option value="B551919">한국소비자원</option> <option value="B552041">한국수력원자력(주)</option> <option value="B553777">한국수목원관리원</option> <option value="B554620">한국수목원정원관리원</option> <option value="B554038">한국수산자원공단</option> <option value="B500001">한국수자원공사</option> <option value="B554011">한국수자원조사기술원</option> <option value="B190031">한국수출입은행</option> <option value="B555598">한국수치모델개발원</option> <option value="B553664">한국승강기안전공단</option> <option value="B554243">한국식품산업클러스터진흥원</option> <option value="B553748">한국식품안전관리인증원</option> <option value="B551553">한국식품연구원</option> <option value="B552478">한국양성평등교육진흥원</option> <option value="B553968">한국어촌어항공단</option> <option value="B552648">한국언론진흥재단</option> <option value="B553530">한국에너지공단</option> <option value="B551184">한국에너지기술연구원</option> <option value="B552680">한국에너지기술평가원</option> <option value="B553905">한국에너지정보문화재단</option> <option value="B554606">한국여성과학기술인육성재단</option> <option value="B554214">한국여성인권진흥원</option> <option value="B552118">한국여성정책연구원</option> <option value="B552540">한국연구재단</option> <option value="B551010">한국영상자료원</option> <option value="B555469">한국영유아보육교육진흥원</option> <option value="B552957">한국예술인복지재단</option> <option value="B552844">한국우편사업진흥원</option> <option value="B555013">한국원산지정보원</option> <option value="B550932">한국원자력안전기술원</option> <option value="B553631">한국원자력안전재단</option> <option value="B551909">한국원자력연구원</option> <option value="B551913">한국원자력의학원</option> <option value="B551678">한국원자력통제기술원</option> <option value="B553023">한국원자력환경공단</option> <option value="B553939">한국의료기기안전정보원</option> <option value="B552861">한국의료분쟁조정중재원</option> <option value="B552894">한국의약품안전관리원</option> <option value="B551505">한국인터넷진흥원</option> <option value="B552826">한국임업진흥원</option> <option value="B010003">한국자산관리공사</option> <option value="B554042">한국자활복지개발원</option> <option value="B552836">한국잡월드</option> <option value="B553850">한국장기조직기증원</option> <option value="B552064">한국장애인개발원</option> <option value="B552583">한국장애인고용공단</option> <option value="B552529">한국장학재단</option> <option value="B554384">한국재료연구원</option> <option value="B553658">한국재정정보원</option> <option value="B552546">한국저작권위원회</option> <option value="B551398">한국전기안전공사</option> <option value="B551929">한국전기연구원</option> <option value="B552115">한국전력거래소</option> <option value="B410002">한국전력공사</option> <option value="B550271">한국전력기술(주)</option> <option value="B551963">한국전자통신연구원</option> <option value="B553972">한국제품안전관리원</option> <option value="B553022">한국조세재정연구원</option> <option value="B190001">한국조폐공사</option> <option value="B551408">한국주택금융공사</option> <option value="B552521">한국중부발전(주)</option> <option value="B550598">한국중소벤처기업유통원</option> <option value="B554393">한국지능정보사회진흥원</option> <option value="B553603">한국지식재산보호원</option> <option value="B553073">한국지식재산연구원</option> <option value="B550373">한국지역난방공사</option> <option value="B551176">한국지질자원연구원</option> <option value="B554625">한국직업능력연구원</option> <option value="B090041">한국천문연구원</option> <option value="B551457">한국철도공사</option> <option value="B551201">한국철도기술연구원</option> <option value="B552919">한국청소년상담복지개발원</option> <option value="B551923">한국청소년정책연구원</option> <option value="B552713">한국청소년활동진흥원</option> <option value="B552024">한국체육산업개발주식회사</option> <option value="B552644">한국콘텐츠진흥원</option> <option value="B554586">한국탄소산업진흥원</option> <option value="B552555">한국토지주택공사</option> <option value="B500003">한국투자공사</option> <option value="B553826">한국특허전략개발원</option> <option value="B551189">한국표준과학연구원</option> <option value="B551458">한국학중앙연구원</option> <option value="B554036">한국한의약진흥원</option> <option value="B090018">한국한의학연구원</option> <option value="B551959">한국항공우주연구원</option> <option value="B553956">한국항로표지기술원</option> <option value="B552904">한국해양과학기술원</option> <option value="B554035">한국해양교통안전공단</option> <option value="B090014">한국해양수산개발원</option> <option value="B550657">한국해양수산연수원</option> <option value="B553470">한국해양조사협회</option> <option value="B553953">한국해양진흥공사</option> <option value="B553951">한국해외인프라도시개발지원공사</option> <option value="B554383">한국핵융합에너지연구원</option> <option value="B090006">한국행정연구원</option> <option value="B551368">한국형사·법무정책연구원</option> <option value="B551890">한국화학연구원</option> <option value="B552584">한국환경공단</option> <option value="B550301">한국환경보전원</option> <option value="B552518">한국환경산업기술원</option> <option value="B554639">한국환경연구원</option> <option value="B554405">한식진흥원</option> <option value="B552059">한전KDN(주)</option> <option value="B554543">한전엠씨에스주식회사</option> <option value="B552093">한전원자력연료(주)</option> <option value="B551881">한전케이피에스주식회사</option> <option value="B553454">항공안전기술원</option> <option value="B553786">해양수산과학기술진흥원</option> <option value="B553931">해양환경공단</option> </select> 
+           </dd> 
+          </dl> 
+         </div> 
+        </div> 
+        <a href="" class="btnDetail">검색옵션 닫기</a> 
+       </div> 
+       <!--// searchBox --> 
+       <!-- btnBottom --> 
+       <div class="btnBottom"> 
+        <button class="btn btnWhite btnLg btnReset" type="button" onclick="resetInput();">초기화</button> 
+        <button class="btn btnNavy mView btnLg btnBotPop" type="button"><span>검색옵션</span><em id="detailCount" class="option">0</em></button> 
+        <button class="btn btnNavy btnLg" type="button" onclick="$('#frm_pg').val('1'); $('#scFrm').submit()">검색</button> 
+       </div> 
+       <!--// btnBottom --> 
+      </div> 
+      <!--// inner --> 
+      <a href="" class="btnSearchOpen">검색</a> 
+     </div> 
+     <!--// searchWrap --> 
+     <!-- tabWrap --> 
+     <div class="tabWrap tabFunc"> 
+      <!-- tabBtn --> 
+      <div class="tabBtn"> 
+       <div class="swiper-wrapper"> 
+        <a href="javascript:;" title="별표ㆍ서식명 미선택" id="tab1" class="swiper-slide tabM " onclick="setTabVal(1,273); $('#scFrm').submit();"> 별표ㆍ서식명 </a> 
+        <a href="javascript:;" title="별표ㆍ서식내용 미선택" id="tab2" class="swiper-slide tabM " onclick="setTabVal(2,275); $('#scFrm').submit();"> 별표ㆍ서식내용 </a> 
+        <a href="javascript:;" title="자치법규명 미선택" id="tab3" class="swiper-slide tabM " onclick="setTabVal(3,277); $('#scFrm').submit();"> 자치법규명 </a> 
+       </div> 
+      </div> 
+      <!--// tabBtn --> 
+      <!-- tabBox --> 
+      <div class=""> 
+       <!-- 전체 --> 
+       <div> 
+        <!-- 2026-06-22 조회이력, 분류 수정 --> 
+        <!-- listTop --> 
+        <div class="listTop v3"> 
+         <!-- left --> 
+         <div class="left"> 
+          <p class="total">총 <span>13</span>건</p> 
+          <!-- sort --> 
+          <div class="sort tNone"> 
+           <select title="정렬 개수" id="outmax" onchange="setFrm('select',this.id);"> <option value="15">15행</option> <option value="30">30행</option> <option value="60">60행</option> <option value="90">90행</option> <option value="120">120행</option> <option value="150">150행</option> </select> 
+           <button type="button" class="btn" onclick="$('#scFrm').submit()">적용</button> 
+          </div> 
+          <!--// sort --> 
+         </div> 
+         <!--// left --> 
+         <!-- right --> 
+         <div class="right"> 
+          <!-- dropDown --> 
+          <div class="dropDown or1"> 
+           <button type="button" class="btnBotPop" onclick="fLsSeHstShow(this, 2);return false;">조회이력</button> 
+           <div class="mPop" pop-title="조회이력"> 
+            <div class="inner"> 
+             <div> 
+              <!-- 조회이력 영역 --> 
+              <ul class="list01" id="lawHistoryList"></ul> 
+              <button type="button" class="btnDelAll" onclick="removeAutoAllLawHistory(this); return false;">전체삭제</button> 
+             </div> 
+            </div> 
+           </div> 
+          </div> 
+          <!--// dropDown --> 
+          <!--// dropDown --> 
+          <div class="mSorting or2"> 
+           <select id="mSorting" title="리스트 정렬 구분"> <option value="">검색결과 정렬</option> </select> 
+           <button id="btn_mSorting" type="button" class="btnOrder" disabled="" onclick="setSelSort(this.className,$('#mSorting').val()); $('#scFrm').submit();">정렬</button> 
+          </div> 
+          <!-- 2026-07-24 저장 버튼추가 --> 
+          <!-- btnArea --> 
+          <div class="btnArea or3"> 
+           <button type="button" class="btnBotPop">버튼선택</button> 
+           <!-- mPop --> 
+           <div class="mPop" pop-title="선택하세요"> 
+            <!-- inner --> 
+            <div class="inner"> 
+             <button class="btn btnWhite" title="저장 타입 선택" data-save-type="listSaveLayer" type="button" onclick="commonListSave(this, 'schlPubRulSc.do', 13); return false;"><img alt="목록 저장" src="/LSW/assets/images/viewer/ico0104.svg" />저장</button> 
+            </div> 
+           </div> 
+          </div> 
+          <!-- // btnArea --> 
+         </div> 
+         <!--// right --> 
+        </div> 
+        <!--// listTop --> 
+        <!-- // 2026-06-22 조회이력, 분류 수정 --> 
+        <!-- listTable --> 
+        <div class="listTable"> 
+         <table> 
+          <caption>
+           규정명 리스트
+          </caption> 
+          <colgroup> 
+           <col style="width:7%;" /> 
+           <col style="width:auto" /> 
+           <col style="width:260px;" /> 
+           <col span="2" style="width:140px;" /> 
+           <col style="width:160px;" /> 
+           <col style="width:200px;" /> 
+          </colgroup> 
+          <thead> 
+           <tr> 
+            <th scope="col">번호</th> 
+            <th scope="col" data-seq="10">법령명 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'10'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="100">법령종류 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'100'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="30">발령번호 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'30'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="60">발령일자 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'60'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="20">제정·개정구분 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'20'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="100">기관명 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'100'); $('#scFrm').submit();"></button> </th> 
+           </tr> 
+          </thead> 
+          <tbody> 
+           <tr> 
+            <td class="tNone">1</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000158513','Y', 'Y');return false;"> (국립공원공단) 직무<strong class="tbl_tx_type">발명</strong> 등 지식재산권 관리 규칙 </a> </td> 
+            <td class="mTop"> 국립공원공단규정 </td> 
+            <td class="mTop"> 제658호 </td> 
+            <td><span class="mBlock">발령</span>2026. 7. 29.</td> 
+            <td>타법개정</td> 
+            <td>국립공원공단</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">2</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000136313','Y', 'Y');return false;"> (한국도로교통공단) 직무<strong class="tbl_tx_type">발명</strong> 관리규칙 </a> </td> 
+            <td class="mTop"> 한국도로교통공단규정 </td> 
+            <td class=""> </td> 
+            <td><span class="mBlock">발령</span>2024. 6. 7.</td> 
+            <td>일부개정</td> 
+            <td>한국도로교통공단</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">3</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000148899','Y', 'Y');return false;"> (한국<strong class="tbl_tx_type">발명</strong>진흥회) 경영공시 운영 및 관리지침 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제86호 </td> 
+            <td><span class="mBlock">발령</span>2025. 8. 1.</td> 
+            <td>일부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">4</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000148941','Y', 'Y');return false;"> (한국<strong class="tbl_tx_type">발명</strong>진흥회) 노사협의회 운영 규정 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제85호 </td> 
+            <td><span class="mBlock">발령</span>2025. 7. 10.</td> 
+            <td>일부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">5</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000161515','Y', 'Y');return false;"> (한국<strong class="tbl_tx_type">발명</strong>진흥회) 성희롱·성폭력·스토킹 예방 및 2차 피해 방지지침 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제115호 </td> 
+            <td><span class="mBlock">발령</span>2026. 10. 26.</td> 
+            <td>일부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">6</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000155191','Y', 'Y');return false;"> (한국<strong class="tbl_tx_type">발명</strong>진흥회) 안전보건 관리지침 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제109호 </td> 
+            <td><span class="mBlock">발령</span>2025. 10. 20.</td> 
+            <td>일부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">7</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000151019','Y', 'Y');return false;"> (한국<strong class="tbl_tx_type">발명</strong>진흥회) 이해충돌 방지제도 운영지침 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제98호 </td> 
+            <td><span class="mBlock">발령</span>2025. 8. 1.</td> 
+            <td>전부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">8</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000092643','Y', 'Y');return false;"> (한국어촌어항공단) 직무<strong class="tbl_tx_type">발명</strong> 및 보상에 관한 규정 </a> </td> 
+            <td class="mTop"> 한국어촌어항공단규정 </td> 
+            <td class="mTop"> 제10호 </td> 
+            <td><span class="mBlock">발령</span>2018. 10. 18.</td> 
+            <td>제정</td> 
+            <td>한국어촌어항공단</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">9</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000092645','Y', 'Y');return false;"> (한국어촌어항공단) 직무<strong class="tbl_tx_type">발명</strong>보상금산정및지급세칙 </a> </td> 
+            <td class="mTop"> 한국어촌어항공단규정 </td> 
+            <td class="mTop"> 제11호 </td> 
+            <td><span class="mBlock">발령</span>2019. 8. 7.</td> 
+            <td>제정</td> 
+            <td>한국어촌어항공단</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">10</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000125549','Y', 'Y');return false;"> (한국환경공단) 기술개발 및 직무<strong class="tbl_tx_type">발명</strong>제도 운영규정 </a> </td> 
+            <td class="mTop"> 한국환경공단규정 </td> 
+            <td class="mTop"> 제222호 </td> 
+            <td><span class="mBlock">발령</span>2023. 4. 26.</td> 
+            <td>일부개정</td> 
+            <td>한국환경공단</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">11</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000151017','Y', 'Y');return false;"> 한국<strong class="tbl_tx_type">발명</strong>진흥회 임직원 행동강령 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제131호 </td> 
+            <td><span class="mBlock">발령</span>2025. 7. 10.</td> 
+            <td>전부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">12</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000152089','Y', 'Y');return false;"> 한국<strong class="tbl_tx_type">발명</strong>진흥회 정관 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제11호 </td> 
+            <td><span class="mBlock">발령</span>2026. 1. 14.</td> 
+            <td>일부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">13</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="showDefSchlPubRul('2200000146829','Y', 'Y');return false;"> 한국<strong class="tbl_tx_type">발명</strong>진흥회 정관 </a> </td> 
+            <td class="mTop"> 한국발명진흥회규정 </td> 
+            <td class="mTop"> 제10호 </td> 
+            <td><span class="mBlock">발령</span>2025. 6. 27.</td> 
+            <td>전부개정</td> 
+            <td>한국발명진흥회</td> 
+           </tr> 
+          </tbody> 
+         </table> 
+        </div> 
+        <!-- listTable --> 
+        <!-- paging --> 
+        <!-- paging --> 
+        <div class="paging "> 
+         <!-- inner --> 
+         <div class="inner"> 
+          <button href="javascript:void(0);" class="btnFirst" onclick="pageSearch('lsListDiv', '1');" title="처음으로" disabled="">처음 페이지</button> 
+          <button type="button" href="javascript:void(0);" disabled="">이전</button> 
+          <a href="javascript:void(0);"><strong>1</strong></a> 
+          <button type="button" href="javascript:void(0);" onclick="pageSearch('lsListDiv', '2');" disabled="">다음</button> 
+          <button type="button" href="javascript:void(0);" class="btnLast" onclick="pageSearch('lsListDiv', '1');" title="마지막으로" disabled="">1</button> 
+         </div> 
+         <!-- inner --> 
+         <!-- quick --> 
+         <div class="quick"> 
+          <input type="text" name="pageIndex" id="pageIndex" title="이동할 페이지 번호" value="1" onkeydown="if(event.key === 'Enter'){ $(this).val() <=  1 &amp;&amp; $(this).val() >0 ? pageSearch('lsListDiv', $(this).val()) : ''}" /> 
+          <span>/1</span> 
+          <button type="button" class="btn btnBlue" onclick=" $('#pageIndex').val()<=  1 &amp;&amp; $('#pageIndex').val() >0 ? pageSearch('lsListDiv',$('#pageIndex').val()) : '' ">이동</button> 
+          <!-- quick --> 
+         </div> 
+         <!-- paging --> 
+        </div> 
+        <!--// paging --> 
+       </div> 
+       <!-- // 전체 --> 
+      </div> 
+      <!-- // tabBox --> 
+     </div> 
+     <!--// tabWrap --> 
+     <!-- 인쇄 layer --> 
+     <!-- 화면내 검색 layer --> 
+     <script type="text/javaScript" language="javascript" defer="defer">
+<!--
+$(document).ready(function()
+{
+    // 화면내 검색 Layer의 별표본문내용 체크박스 Click Event
+    $("#bdySearchLayer").delegate("input:checkbox[id=selectSearchByl]", "click", function(e) {
+        isBylChkChg = true;
+    });
+});
+//-->
+</script> 
+     <div id="bdySearchLayer" class="layerPop on" style="display: none;"> 
+      <div class="inner" style="width: 450px;"> 
+       <strong class="tit">화면 내 검색</strong> 
+       <!-- cont --> 
+       <div class="cont" tabindex="0" style="max-height: 185.5px;"> 
+        <!-- lsBodySearch --> 
+        <div class="lsBodySearch"> 
+         <!-- listTop --> 
+         <div class="listTop"> 
+          <!-- left --> 
+          <div class="left"> 
+           <!-- checkboxWrap --> 
+           <div class="checkboxWrap"> 
+            <div class="checkbox"> 
+             <input type="radio" id="preBtn" name="srcBtn" class="radio" value="1" /> 
+             <label for="preBtn">위로</label> 
+            </div> 
+            <div class="checkbox"> 
+             <input type="radio" id="nextBtn" name="srcBtn" class="radio" value="2" checked="checked" /> 
+             <label for="nextBtn">아래로</label> 
+            </div> 
+           </div> 
+           <!-- // checkboxWrap --> 
+          </div> 
+          <!--// left --> 
+          <!-- right --> 
+          <!--// right --> 
+         </div> 
+         <!--// listTop --> 
+         <div class="formItem"> 
+          <!-- formItem --> 
+          <div class="withBtn"> 
+           <input type="text" title="검색어" placeholder="화면 내 검색어를 입력하세요" id="bdySearch" name="bdySearch" onkeypress="if(event.keyCode==13){enterBdySearch(event,document.getElementsByName('srcBtn'));return false;}" /> 
+           <button type="button" class="btn" href="javascript:void(0);" onclick="window.bdySearch(document.getElementsByName('srcBtn'));return false;">검색</button> 
+          </div> 
+         </div> 
+         <!-- // formItem --> 
+         <!-- btnLabel --> 
+         <ul class="btnLabel noLink" id="bdyKeyVal"> 
+         </ul> 
+         <!--// btnLabel --> 
+        </div> 
+        <!-- // lsBodySearch --> 
+       </div> 
+       <!-- // cont --> 
+       <a class="clsBtn" href="javascript:void(0)" onclick="fn_layer_close(this)">닫기</a> 
+      </div> 
+     </div> 
+     <!-- 화면내 layer //--> 
+     <!-- 본문 검색 후 조문 출력 layer --> 
+     <div id="divSearchLayer" class="layerPop"> 
+      <div class="inner"> 
+       <strong class="tit">화면 내 검색결과</strong> 
+       <div class="cont"> 
+        <div class="listTable responsive" id="searchList"></div> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button class="btn btnInBlue btnSm clsBtn" type="button" onclick="fn_layer_close(this)">닫기</button> 
+       </div> 
+       <a href="javascript:void(0)" onclick="fn_layer_close(this)">닫기</a> 
+      </div> 
+     </div> 
+     <!-- 본문 검색 후 조문 출력 layer //--> 
+     <!-- Wide 목록저장 layer --> 
+     <div class="layerPop layerType" id="listSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="saveForm" name="saveForm" target="_self" action="#"> 
+         <input type="image" title="전송" style="display:none;" alt="전송" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <input type="hidden" id="saveTabMenuId" name="tabMenuId" /> 
+         <input type="hidden" id="saveQuery" name="query" /> 
+         <input type="hidden" id="savePg" name="pg" /> 
+         <input type="hidden" id="saveOutmax" name="outmax" /> 
+         <input type="hidden" id="saveSelSort" name="selSort" /> 
+         <input type="hidden" id="saveTabMenuIdx" name="tabMenuIdx" /> 
+         <input type="hidden" id="saveSubMenuId" name="subMenuId" /> 
+         <input type="hidden" id="lsAstMode2" name="lsAstMode" value="1" />
+         <label for="lsAstMode2" class="blind">모드</label> 
+         <input type="hidden" id="saveWhole" name="saveTarget" value="whole" />
+         <label for="saveWhole" class="blind">전체저장</label> 
+         <input type="hidden" id="saveSection" name="section" /> 
+         <input type="hidden" id="saveCmt" name="cmt" /> 
+         <input type="hidden" id="saveDeccType" name="deccType" /> 
+         <div class="typeBox"> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveListXLS" name="saveExt" value="xls" checked="checked" /> 
+            <label for="saveListXLS">XLS(엑셀)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveListTXT" name="saveExt" value="txt" /> 
+            <label for="saveListTXT">TXT(텍스트)</label> 
+           </div> 
+          </div> 
+          <!-- // checkboxWrap --> 
+         </div> 
+         <div id="inputContainer" style="display:none;"></div> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this);">취소</button> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitListSave();return false;">저장</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- Wide 목록저장 layer //--> 
+     <!-- 법령 조문 목록저장 layer --> 
+     <div class="layerPop layerType" id="joListSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="joSaveForm" name="joSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" style="display:none;" alt="전송" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <input type="hidden" id="lsAstMode3" name="lsAstMode" value="1" /> 
+         <input type="hidden" id="saveWhole2" name="saveTarget" value="whole" /> 
+         <div class="typeBox"> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveJoListXLS" name="saveExt" value="xls" checked="checked" /> 
+            <label for="saveJoListXLS">XLS(엑셀)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveJoListTXT" name="saveExt" value="txt" /> 
+            <label for="saveJoListTXT">TXT(텍스트)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveHWPList" name="saveExt" value="hwp" /> 
+            <label for="saveHWPList">한글(본문)</label> 
+           </div> 
+          </div> 
+         </div> 
+        </form> 
+       </div> 
+       <!-- // checkboxWrap --> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this)">취소</button> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitJoListSave();return false;">저장</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 법령 조문 목록저장 layer //--> 
+     <!-- 법령 조문 본문 저장 layer --> 
+     <div class="layerPop layerType" id="joInfoSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="joInfoSaveForm" name="joInfoSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <div class="typeBox"> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" name="saveExt" id="joDocSelectIdHWP" value="hwp" checked="" /> 
+            <label for="joDocSelectIdHWP">HWP(한글)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="saveExt" id="joDocSelectIdPDF" value="pdf" /> 
+            <label for="joDocSelectIdPDF">PDF</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="saveExt" id="joDocSelectIdDOC" value="doc" /> 
+            <label for="joDocSelectIdDOC">오피스(DOC)</label> 
+           </div> 
+          </div> 
+          <!-- // checkboxWrap --> 
+         </div> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this)">취소</button> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="joBeforeSavePrint();return false;">저장</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 법령 조문 본문 저장 layer //--> 
+     <div class="layerPop layerType" id="htmlSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="htmlsaveForm" name="htmlsaveForm" target="_self" action="#"> 
+         <fieldset> 
+          <legend>파일형식 선택</legend> 
+          <input type="image" title="전송" alt="전송" style="display:none;" /> 
+          <input type="hidden" name="save" value="save" /> 
+          <!-- id="save" --> 
+          <div class="contwrap" style="margin:1px 0;"> 
+           <div class="viewla"> 
+            <div class="ins"> 
+             <div class="inctn"> 
+              <ul> 
+               <li class="itit">파일형식</li> 
+               <li class="rdi"> <input type="radio" id="saveHtmlHTML" name="saveExt" class="radio" value="html" checked="checked" /><label for="saveHtmlHTML">HTML</label> <input type="radio" id="saveHtmlXLSb" name="saveExt" class="radio" value="xls" /><label for="saveHtmlXLSb">XLS(엑셀)</label> </li> 
+              </ul> 
+             </div> 
+            </div> 
+           </div> 
+          </div> 
+         </fieldset> 
+        </form> 
+       </div> 
+       <!-- button --> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this);">취소</button> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitHtmlContent();return false;">저장</button> 
+       </div> 
+       <!-- button //--> 
+      </div> 
+     </div> 
+     <!-- 목록저장 layer //--> 
+     <!-- 신구조문 저장 layer --> 
+     <div class="layerPop layerType" id="newSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="newSaveForm" name="newSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <div class="typeBox"> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" name="newSaveExt" id="newSaveHTML" value="html" checked="" /> 
+            <label for="newSaveHTML">HTML</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="newSaveExt" id="newSaveHWP" value="hwp" /> 
+            <label for="newSaveHWP">HWP(한글)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="newSaveExt" id="newSaveXLS" value="xls" /> 
+            <label for="newSaveXLS">XLS(엑셀)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="newSaveExt" id="newSavePDF" value="pdf" /> 
+            <label for="newSavePDF">PDF</label> 
+           </div> 
+          </div> 
+          <!-- // checkboxWrap --> 
+         </div> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this);">취소</button> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitNewContent();return false;">저장</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 신구조문저장 layer //--> 
+     <!-- 법령비교 저장 layer --> 
+     <div class="layerPop layerType" id="lawCompareSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="lawCompareSaveForm" name="lawCompareSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <div class="typeBox"> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" name="lawCmpSaveExt" id="lawCmpSaveHWP" class="lawCmpSaveExt" value="hwp" checked="" /> 
+            <label for="lawCmpSaveHWP">HWP(한글)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="lawCmpSaveExt" id="lawCmpSavePDF" class="lawCmpSaveExt" value="pdf" /> 
+            <label for="lawCmpSavePDF">PDF</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="lawCmpSaveExt" id="lawCmpSaveDOC" class="lawCmpSaveExt" value="doc" /> 
+            <label for="lawCmpSaveDOC">오피스(DOC)</label> 
+           </div> 
+          </div> 
+          <!-- // checkboxWrap --> 
+         </div> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this);">취소</button> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitLawCompareContent();return false;">저장</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 법령비교저장 layer //--> 
+     <!-- 본문 저장 layer --> 
+     <div class="layerPop layerType" id="infoSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="infoSaveForm" name="infoSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" name="saveExt" id="saveHWP" value="hwp" checked="" /> 
+           <label for="saveHWP">HWP(한글)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" name="saveExt" id="saveTXTb" value="txt" /> 
+           <label for="saveTXTb">TXT(텍스트)</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this);">취소</button> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitContent();return false;">저장</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 본문 저장 layer //--> 
+     <!-- 전체 제개정이유 저장 layer --> 
+     <div class="layerPop layerType" id="lsRvsRsnInfoSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="lsRvsRsnInfoSaveForm" name="lsRvsRsnInfoSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <input type="hidden" name="lsRvsGubun" value="" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveRvsRsnHWP" name="saveExt" value="hwp" checked="checked" /> 
+           <label for="saveRvsRsnHWP">HWP(한글)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveRvsRsnTXTb" name="saveExt" value="txt" /> 
+           <label for="saveRvsRsnTXTb">TXT(텍스트)</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitRvsRsnContent();">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideLsRvsRsnSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 전체 제개정이유 저장 layer --> 
+     <!-- 학칙공단 제개정문 저장 layer --> 
+     <div class="layerPop layerType" id="schlRvsRsnSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="schlPubRulSaveForm" name="schlPubRulSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <input type="hidden" id="seq" name="schlPubRulSeq" value="" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveSchlHWP" name="saveExt" value="hwp" checked="checked" /> 
+           <label for="saveSchlHWP">HWP(한글)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveSchlTXTb" name="saveExt" value="txt" /> 
+           <label for="saveSchlTXTb">TXT(텍스트)</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitSchlPubRulContent();">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideSchlPubRulRvsRsnSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 학칙공단 제개정문 저장 layer //--> 
+     <!-- 영문 본문 저장 layer --> 
+     <div class="layerPop layerType" id="engInfoSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="engInfoSaveForm" name="engInfoSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" id="docSelectIdHWP" name="docSelectId" class="radio" value="hwp" checked="checked" /> 
+           <label for="docSelectIdHWP">한글(HWP)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="docSelectIdPDF" name="docSelectId" class="radio" value="pdf" /> 
+           <label for="docSelectIdPDF">PDF</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="docSelectIdDOC" name="docSelectId" class="radio" value="doc" /> 
+           <label for="docSelectIdDOC">오피스(DOC)</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="engLsBeforeSavePrint();">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideEngInfoSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 영문 본문 저장 layer //--> 
+     <!-- 다국어 본문 저장 layer --> 
+     <div class="layerPop layerType" id="multiLingualActInfoSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="multiLingualActInfoSaveForm" name="multiLingualActInfoSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" id="multiLsHwp" name="docSelectId" class="radio" value="hwp" checked="checked" /> 
+           <label for="multiLsHwp">한글(HWP)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="multiLsPdf" name="docSelectId" class="radio" value="pdf" /> 
+           <label for="multiLsPdf">PDF</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="multiLsDoc" name="docSelectId" class="radio" value="doc" /> 
+           <label for="multiLsDoc">오피스(DOC)</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="multiLingualActSavePrint();">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideMultiLingualActInfoSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 다국어 본문 저장 layer //--> 
+     <!-- 법령용어 저장 layer --> 
+     <div class="layerPop layerType" id="lsTrmInfoSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="lsTrmInfoSaveForm" name="lsTrmInfoSaveForm" target="_self" action="#" onsubmit="return lsTrmBeforeSavePrint()"> 
+         <fieldset> 
+          <legend>파일형식 선택</legend> 
+          <input type="image" title="전송" alt="전송" style="display:none;" /> 
+          <input type="hidden" id="saveQuery" name="lsTrm" />
+          <label for="saveQuery" style="display:none">법령용어명</label> 
+          <input type="hidden" name="save" value="save" /> 
+          <!--  id="save" --> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" id="lsTrmDocSelectIdHWP" name="lsTrmDocSelectId" class="radio" value="hwp" checked="checked" /> 
+            <label for="lsTrmDocSelectIdHWP">한글(HWP)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" id="lsTrmDocSelectIdPDF" name="lsTrmDocSelectId" class="radio" value="pdf" /> 
+            <label for="lsTrmDocSelectIdPDF">PDF</label> 
+           </div> 
+          </div> 
+          <!-- // checkboxWrap --> 
+         </fieldset> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="lsTrmBeforeSavePrint();">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideInfoSaveNew();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 법령용어 저장 layer TXT(텍스트) 저장 추가 //--> 
+     <!-- 법령용어 저장 layer --> 
+     <div class="layerPop layerType" id="lsTrmInfoSaveLayer2"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="lsTrmInfoSaveForm2" name="lsTrmInfoSaveForm2" target="_self" action="#" onsubmit="return lsTrmBeforeSavePrint2()"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" id="saveQuery1" name="lsTrm" />
+         <label for="saveQuery1" style="display:none">법령용어명</label> 
+         <input type="hidden" name="save" value="save" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" id="lsTrmDocSelectIdHWP1" name="saveExt" class="radio" value="hwp" checked="checked" /> 
+           <label for="lsTrmDocSelectIdHWP1">한글(HWP)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="lsTrmDocSelectIdTXT1" name="saveExt" class="radio" value="txt" /> 
+           <label for="lsTrmDocSelectIdTXT1">TXT(텍스트)</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="lsTrmBeforeSavePrint2();">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideInfoSaveNew();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 법령용어 저장 layer layer TXT(텍스트) 저장 추가 //--> 
+     <!-- 3단비교  저장 layer --> 
+     <div class="layerPop layerType" id="thdCmpSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="thdCmpSaveForm" name="thdCmpSaveForm" target="_self" action="#"> 
+         <fieldset> 
+          <legend>파일형식 선택</legend> 
+          <input type="image" title="전송" alt="전송" style="display:none;" /> 
+          <input type="hidden" name="save" value="save" /> 
+          <!-- id="save" --> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveThdCmpHTML" name="saveExt" class="radio" value="html" checked="checked" />
+            <label for="saveThdCmpHTML">HTML</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveThdCmpHWP" name="saveExt" class="radio" value="hwp" />
+            <label for="saveThdCmpHWP">HWP(한글)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" id="saveThdCmpXLSb" name="saveExt" class="radio" value="xls" />
+            <label for="saveThdCmpXLSb">XLS(엑셀)</label> 
+           </div> 
+          </div> 
+          <!-- // checkboxWrap --> 
+         </fieldset> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitListSaveThdCmpPrc();return false;">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideThdCmpSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- LUM 3단비교, 법령단위비교 저장 Layer --> 
+     <div class="layerPop layerType" id="thdCmpNewSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="thdCmpNewSaveForm" name="thdCmpNewSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <input type="hidden" name="chrClsCd" value="010202" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveThdCmpNewHTML" name="saveExt" value="html" checked="checked" /> 
+           <label for="saveThdCmpNewHTML">HTML</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveThdCmpNewHWP" name="saveExt" value="hwp" /> 
+           <label for="saveThdCmpNewHWP">HWP(한글)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveThdCmpNewXLSb" name="saveExt" value="xls" /> 
+           <label for="saveThdCmpNewXLSb">XLS(엑셀)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveThdCmpNewPDF" name="saveExt" value="pdf" /> 
+           <label for="saveThdCmpNewPDF">PDF</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="saveThdCmpDOC" name="saveExt" value="doc" /> 
+           <label for="saveThdCmpDOC">DOC</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitListSaveLumThdCmpPrc();return false;">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideThdCmpNewSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 3단비교 임시 저장 layer --> 
+     <div class="layerPop layerType" id="thdCmpTmpSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="thdCmpTmpSaveForm" name="thdCmpTmpSaveForm" target="_self" action="#"> 
+         <fieldset> 
+          <legend>파일형식 선택</legend> 
+          <input type="image" title="전송" alt="전송" style="display:none;" /> 
+          <input type="hidden" name="save" value="save" /> 
+          <!-- id="save" --> 
+          <div class="typeBox"> 
+           <!-- checkboxWrap --> 
+           <div class="checkboxWrap caseCol"> 
+            <div class="checkbox"> 
+             <input type="radio" name="saveExt" id="saveThdCmpTmpSaveHTML" checked="" value="html" /> 
+             <label for="fileRadio01">HTML</label> 
+            </div> 
+            <div class="checkbox"> 
+             <input type="radio" name="saveExt" id="saveThdCmpTmpSaveXLSb" value="xls" /> 
+             <label for="fileRadio02">XLS</label> 
+            </div> 
+            <div class="checkbox"> 
+             <input type="radio" name="saveExt" id="saveThdCmpTmpSaveHWP" value="hwp" /> 
+             <label for="fileRadio03">HWP</label> 
+            </div> 
+           </div> 
+           <!-- // checkboxWrap --> 
+           <div class="buttons"> 
+            <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this);">취소</button> 
+            <button type="button" class="btn btnSm btnInBlue" onclick="submitListSaveThdCmpTmpPrc();return false;">저장</button> 
+           </div> 
+          </div> 
+         </fieldset> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitListSaveThdCmpTmpPrc();return false;">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this)">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 행정규칙 신구조문 저장 layer --> 
+     <div class="layerPop layerType" id="admRulOANSaveLayer" style="display:none"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="admRulOANSaveForm" name="admRulOANSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <div class="typeBox"> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" name="admRulOANSaveExt" id="admRulOANSaveHTML" checked="" value="html" /> 
+            <label for="admRulOANSaveHTML">HTML</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="admRulOANSaveExt" id="admRulOANSaveHWP" value="hwp" /> 
+            <label for="admRulOANSaveHWP">HWP(한글)</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="admRulOANSaveExt" id="admRulOANSaveXLS" value="xls" /> 
+            <label for="admRulOANSaveXLS">XLS(엑셀)</label> 
+           </div> 
+          </div> 
+          <!-- // checkboxWrap --> 
+         </div> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitAdmRulOAN();return false;">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideAdmRulOANSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 행정규칙 신구조문저장 layer //--> 
+     <!-- 학칙규정 신구조문 저장 layer --> 
+     <div class="layerPop layerType" id="schlPubRulOANSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="schlPubRulOANSaveForm" name="schlPubRulOANSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <!-- checkboxWrap --> 
+         <div class="checkboxWrap caseCol"> 
+          <div class="checkbox"> 
+           <input type="radio" id="schlPubRulOANSaveHTML" name="schlPubRulOANSaveExt" value="html" checked="" /> 
+           <label for="schlPubRulOANSaveHTML">HTML</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="schlPubRulOANSaveHWP" name="schlPubRulOANSaveExt" value="hwp" /> 
+           <label for="schlPubRulOANSaveHWP">HWP(한글)</label> 
+          </div> 
+          <div class="checkbox"> 
+           <input type="radio" id="schlPubRulOANSaveXLS" name="schlPubRulOANSaveExt" value="xls" /> 
+           <label for="schlPubRulOANSaveXLS">XLS(엑셀)</label> 
+          </div> 
+         </div> 
+         <!-- // checkboxWrap --> 
+        </form> 
+       </div> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitSchlPubRulOAN(); return false;">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="SaveWindow.hideSchlPubRulOANSave();">닫기</button> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 학칙규정 신구조문저장 layer //--> 
+     <!-- 일괄 저장 layer --> 
+     <div class="layerPop layerType" id="bulkSaveLayer"> 
+      <div class="inner"> 
+       <div class="cont"> 
+        <form id="bulkSaveForm" name="bulkSaveForm" target="_self" action="#"> 
+         <input type="image" title="전송" alt="전송" style="display:none;" /> 
+         <input type="hidden" name="save" value="save" /> 
+         <div class="typeBox"> 
+          <!-- checkboxWrap --> 
+          <div class="checkboxWrap caseCol"> 
+           <div class="checkbox"> 
+            <input type="radio" name="newBulkSaveExt" id="newBulkSaveHWP" checked="" value="hwp" /> 
+            <label for="newBulkSaveHWP">HWP</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="newBulkSaveExt" id="newBulkSaveHWPX" value="hwpx" /> 
+            <label for="newBulkSaveHWPX">HWPX</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="newBulkSaveExt" id="newBulkSavePDF" value="pdf" /> 
+            <label for="newBulkSavePDF">PDF</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="radio" name="newBulkSaveExt" id="newBulkSaveDOC" value="doc" /> 
+            <label for="newBulkSaveDOC">DOC</label> 
+           </div> 
+          </div> 
+         </div> 
+        </form> 
+       </div> 
+       <!-- // checkboxWrap --> 
+       <div class="btnBottom right"> 
+        <button type="button" class="btn btnSm btnInBlue" onclick="submitBulkSave();">저장</button> 
+        <button type="button" class="btn btnSm btnWhite clsBtn" onclick="fn_layer_close(this);">닫기</button> 
+       </div> 
+      </div> 
+     </div>   
+    </div> 
+    <!--// contents --> 
+   </div> 
+   <!--// container --> 
+   <!-- footer --> 
+   <script>
+    $(function(){
+        $(".familyBtn").on("click", function (e){
+            e.preventDefault();
+            $(this).parent().toggleClass("active");
+        });
+
+        /* 목록 스크롤 */
+        $(".familyList").on("wheel mousewheel",function(e){
+            e.stopPropagation();
+        });
+
+        $(document).on("click",function (e){
+            if($(e.target).closest(".familySite").length === 0){
+                $(".familySite").removeClass("active");
+            }
+        });
+
+    });
+</script> 
+   <!-- footer --> 
+   <div id="footer"> 
+    <!-- inner --> 
+    <div class="inner"> 
+     <!-- top --> 
+     <div class="top"> 
+      <!-- util --> 
+      <ul class="util"> 
+       <li><a href="/LSW/legalCopyright.do?menuId=803&amp;subMenuId=79">법적효력/저작권</a></li> 
+       <li><a href="https://open.law.go.kr/LSO/main.do" target="_blank" title="새창열림">공동활용 <span class="btnView">새창으로 열기</span></a></li> 
+       <li><a href="https://system.law.go.kr/DRF/login.do" target="_blank" title="새창열림">학칙ㆍ규정, 자치법규 등록관리 <span class="btnView">새창으로 열기</span></a></li> 
+       <li class="t_blue"><a href="/LSW/privacyPolicy.do">개인정보처리방침</a></li> 
+       <li><a href="/LSW/information.do?menuId=803&amp;subMenuId=863&amp;tabMenuId=865">국가법령정보센터 소개</a></li> 
+       <li class="familySite"> <a href="javascript:;" onclick="return false;" class="familyBtn">국가법령 관련 사이트</a> 
+        <ul class="familyList"> 
+         <li><a href="http://www.assembly.go.kr" target="_blank" title="국회 새창으로 열림">국회</a></li> 
+         <li><a href="http://www.scourt.go.kr" target="_blank" title="대법원 새창으로 열림">대법원</a></li> 
+         <li><a href="http://www.ccourt.go.kr" target="_blank" title="헌법재판소 새창으로 열림">헌법재판소</a></li> 
+         <li><a href="http://www.gwanbo.go.kr" target="_blank" title="전자관보 새창으로 열림">전자관보</a></li> 
+         <li><a href="http://www.elis.go.kr" target="_blank" title="자치법규정보시스템 새창으로 열림">자치법규정보시스템</a></li> 
+         <li><a href="https://www.laiis.go.kr/lips/nya/lrn/localRegulationList.do" target="_blank" title="중앙부처 법령 유권해석 새창으로 열림">중앙부처 법령 유권해석</a></li> 
+         <li><a href="http://world.moleg.go.kr" target="_blank" title="세계법제정보센터 새창으로 열림">세계법제정보센터</a></li> 
+         <li><a href="http://www.better.go.kr" target="_blank" title="규제정보포털 새창으로 열림">규제정보포털</a></li> 
+         <li><a href="http://likms.assembly.go.kr/law/jsp/law/Main.jsp" target="_blank" title="국회법률정보시스템 새창으로 열림">국회 법률정보시스템</a></li> 
+         <li><a href="http://glaw.scourt.go.kr" target="_blank" title="대법원 종합법률정보시스템">대법원 종합법률정보시스템</a></li> 
+         <li><a href="http://www.acrc.go.kr/acrc/index.do" target="_blank" title="국민권익위원회 새창으로 열림">국민권익위원회</a></li> 
+         <li><a href="http://www.lawmaking.go.kr/" target="_blank" title="정부입법 지원센터 새창으로 열림">정부입법 지원센터</a></li> 
+         <li><a href="http://www.easylaw.go.kr/" target="_blank" title="생활법령정보 새창으로 열림">생활법령정보</a></li> 
+         <li><a href="http://www.moleg.go.kr/" target="_blank" title="법제처 새창으로 열림">법제처</a></li> 
+         <li><a href="http://txsi.hometax.go.kr/" target="_blank" title="국세법령정보시스템 새창으로 열림">국세법령정보시스템</a></li> 
+         <li><a href="http://www.olta.re.kr/" target="_blank" title="지방세법령정보시스템 새창으로 열림">지방세법령정보시스템</a></li> 
+         <li><a href="http://www.unilaw.go.kr/" target="_blank" title="통일법제 데이터베이스 새창으로 열림">통일법제데이터베이스</a></li> 
+         <li><a href="http://edu.moleg.go.kr/" target="_blank" title="법제교육시스템 새창으로 열림">법제교육시스템</a></li> 
+        </ul> </li> 
+      </ul> 
+      <!--// util --> 
+     </div> 
+     <!--// top --> 
+     <!-- bottom --> 
+     <div class="bottom"> 
+      <p class="footLogo">법제처 국가법령정보센터</p> 
+      <address> (30102) 세종특별자치시 도움5로 20, 정부세종청사 법제처 <a href="mailto:lawmanager@korea.kr">lawmanager@korea.kr</a> <span>Copyright(c) 법제처 All rights reserved.</span> </address> 
+      <dl> 
+       <dt>
+        국가법령정보센터
+       </dt> 
+       <dd>
+        <a href="tel:1551-3060">1551-3060</a>
+        <span>(1번)</span>
+       </dd> 
+      </dl> 
+     </div> 
+     <!--// bottom --> 
+    </div> 
+    <!--// inner --> 
+   </div> 
+   <!--// footer --> 
+   <!--// footer --> 
+  </div> 
+  <!--// wrap -->  
+ </body>
+</html>
