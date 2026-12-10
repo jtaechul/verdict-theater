@@ -16,7 +16,7 @@ jobs:
       - name: 도구
         run: sudo apt-get install -y poppler-utils >/dev/null 2>&1 || true
       - name: 조회
-        run: python3 tools/lawq/run12.py data/lawq/out
+        run: python3 tools/lawq/run13.py data/lawq/out
       - name: 결과 올리기
         if: always()
         run: |
