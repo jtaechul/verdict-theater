@@ -8,14 +8,14 @@ def get(u, raw=False):
     with urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=60) as r: b = r.read()
     return b if raw else b.decode("utf8", "ignore")
 res = {}
-for q in ["2009다75178", "2009다91507"]:
-    s = get("https://www.law.go.kr/DRF/lawSearch.do?" + urllib.parse.urlencode({"OC": OC, "target": "prec", "type": "XML", "query": q, "display": 20}))
+for q in ["2009다75178"]:
+    s = get("https://www.law.go.kr/DRF/lawSearch.do?" + urllib.parse.urlencode({"OC": OC, "target": "prec", "type": "XML", "nb": q, "display": 20}))
     ids = re.findall(r"<판례일련번호>(\d+)</판례일련번호>", s)
     res[q] = {"search": s[:300], "ids": ids}
     for i in ids[:2]:
         d = get(f"https://www.law.go.kr/DRF/lawService.do?OC={OC}&target=prec&type=XML&ID={i}")
         res[q][i] = d
-for w in ["행동강령"]:
+for w in []:
     r = json.loads(get("https://www.alio.go.kr/occasional/findRuleList.json?type=title&word=" + urllib.parse.quote(w) + "&pageNo=1&divis=&apbaId=C0560"))
     lst = [x for x in (r.get("data") or {}).get("result", []) if "해양환경" in x["pname"]]
     if not lst:
